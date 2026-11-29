@@ -1,0 +1,379 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/input_tab.gd" id="1_ngan5"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="2_8ckfj"]
+
+[node name="InputTab" type="VBoxContainer" unique_id=1296889946]
+theme_override_constants/separation = 8
+script = ExtResource("1_ngan5")
+
+[node name="Player1" type="Label" parent="." unique_id=1015418357]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8ckfj")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(2.2, 0.28599998, 0.154, 1)
+text = "Player 1"
+
+[node name="InputRow1" type="HBoxContainer" parent="." unique_id=99620001]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="InputRow1" unique_id=1419981742]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Input"
+
+[node name="Choice1" type="OptionButton" parent="InputRow1" unique_id=433130091]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LayoutRow1" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LayoutRow1"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Pad layout"
+
+[node name="Layout1" type="OptionButton" parent="LayoutRow1"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SteerLabel1" type="Label" parent="." unique_id=1603208589]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Steer1" type="HSlider" parent="." unique_id=1123657466]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.03
+max_value = 0.4
+step = 0.01
+value = 0.12
+
+[node name="Negcon1" type="CheckBox" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Left stick as a neGcon (about 20 % more steering lock)"
+
+[node name="ThrottleLabel1" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Throttle1" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.0
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="BrakeLabel1" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Brake1" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.0
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="Player2" type="Label" parent="." unique_id=1376873560]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8ckfj")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(2.2, 0.28599998, 0.154, 1)
+text = "Player 2"
+
+[node name="InputRow2" type="HBoxContainer" parent="." unique_id=307983023]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="InputRow2" unique_id=999980179]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Input"
+
+[node name="Choice2" type="OptionButton" parent="InputRow2" unique_id=1063562874]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LayoutRow2" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LayoutRow2"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Pad layout"
+
+[node name="Layout2" type="OptionButton" parent="LayoutRow2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SteerLabel2" type="Label" parent="." unique_id=535376359]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Steer2" type="HSlider" parent="." unique_id=125303234]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.03
+max_value = 0.4
+step = 0.01
+value = 0.12
+
+[node name="Negcon2" type="CheckBox" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Left stick as a neGcon (about 20 % more steering lock)"
+
+[node name="ThrottleLabel2" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Throttle2" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.0
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="BrakeLabel2" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Brake2" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.0
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="Player3" type="Label" parent="." unique_id=1376873600]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8ckfj")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(2.2, 0.28599998, 0.154, 1)
+text = "Player 3"
+
+[node name="InputRow3" type="HBoxContainer" parent="." unique_id=1376873601]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="InputRow3" unique_id=1376873602]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Input"
+
+[node name="Choice3" type="OptionButton" parent="InputRow3" unique_id=1376873603]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LayoutRow3" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LayoutRow3"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Pad layout"
+
+[node name="Layout3" type="OptionButton" parent="LayoutRow3"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SteerLabel3" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Steer3" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.03
+max_value = 0.4
+step = 0.01
+value = 0.12
+
+[node name="Negcon3" type="CheckBox" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Left stick as a neGcon (about 20 % more steering lock)"
+
+[node name="ThrottleLabel3" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Throttle3" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.0
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="BrakeLabel3" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Brake3" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.0
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="Player4" type="Label" parent="." unique_id=1376873700]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8ckfj")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(2.2, 0.28599998, 0.154, 1)
+text = "Player 4"
+
+[node name="InputRow4" type="HBoxContainer" parent="." unique_id=1376873701]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="InputRow4" unique_id=1376873702]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Input"
+
+[node name="Choice4" type="OptionButton" parent="InputRow4" unique_id=1376873703]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LayoutRow4" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LayoutRow4"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Pad layout"
+
+[node name="Layout4" type="OptionButton" parent="LayoutRow4"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SteerLabel4" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Steer4" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.03
+max_value = 0.4
+step = 0.01
+value = 0.12
+
+[node name="Negcon4" type="CheckBox" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Left stick as a neGcon (about 20 % more steering lock)"
+
+[node name="ThrottleLabel4" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Throttle4" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.0
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="BrakeLabel4" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Brake4" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.0
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="Menus" type="Label" parent="." unique_id=1953158227]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8ckfj")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(2.2, 0.28599998, 0.154, 1)
+text = "Menus"
+
+[node name="MenuLabel" type="Label" parent="." unique_id=1880797866]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="MenuDeadzone" type="HSlider" parent="." unique_id=953559190]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.3
+max_value = 0.9
+step = 0.01
+value = 0.6

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://esyucqaad82x"]
+
+[ext_resource type="Script" uid="uid://wbnehw58430k" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Script" uid="uid://ddyuffwauylqo" path="res://scripts/music_player.gd" id="2"]
+[ext_resource type="Script" uid="uid://dbxkdduedjyt7" path="res://scripts/ui_sound.gd" id="3"]
+
+[node name="Main" type="Node" unique_id=2144031740]
+script = ExtResource("1")
+
+[node name="MusicPlayer" type="Node" parent="." unique_id=951016313]
+script = ExtResource("2")
+
+[node name="ScreenA" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=643428186]
+
+[node name="ScreenB" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=490594163]
+
+[node name="Playlist" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=486755798]
+
+[node name="Race" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=713894123]
+
+[node name="UiSound" type="AudioStreamPlayer" parent="." unique_id=1224638904]
+script = ExtResource("3")

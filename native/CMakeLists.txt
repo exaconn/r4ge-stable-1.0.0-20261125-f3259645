@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.17)
+project(r4native LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+add_subdirectory(godot-cpp)
+file(GLOB R4_SOURCES CONFIGURE_DEPENDS src/*.cpp)
+add_library(r4native SHARED ${R4_SOURCES})
+target_link_libraries(r4native PRIVATE godot-cpp)
+# GDScript's integers: int64 wrapping (-fwrapv), shifts of negative values defined (C++20)
+target_compile_features(r4native PRIVATE cxx_std_20)
+target_compile_options(r4native PRIVATE -fwrapv -fno-strict-aliasing)
+if(WIN32)
+	set(R4_PLATFORM windows)
+else()
+	set(R4_PLATFORM linux)
+endif()
+# the file's config: release / debug (tools/build_native.sh), not godot-cpp's target (template_release ...)
+if(NOT R4_CONFIG)
+	set(R4_CONFIG release)
+endif()
+set_target_properties(r4native PROPERTIES
+	PREFIX "lib"
+	OUTPUT_NAME "r4native.${R4_PLATFORM}.${R4_CONFIG}.x86_64"
+	LIBRARY_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../godot_r4/bin"
+	RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../godot_r4/bin")

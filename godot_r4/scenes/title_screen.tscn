@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="1_mgrm8"]
+[ext_resource type="Texture2D" path="res://data/menu/title_logo_r4ge_hd.png" id="2_dc4i4"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="3_e54dn"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[node name="TitleScreen" type="Control" unique_id=1682339822]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_mgrm8")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2012926701]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Welcome" type="Control" parent="." unique_id=423311198]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Streaks" type="Control" parent="." unique_id=1925723317]
+unique_name_in_owner = true
+texture_filter = 2
+material = SubResource("CanvasItemMaterial_add")
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="TitlePage" type="Control" parent="." unique_id=1858580491]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Yellow" type="ColorRect" parent="TitlePage" unique_id=1717469577]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.7411765, 0, 1)
+
+[node name="Page" type="Control" parent="TitlePage" unique_id=1347010506]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_right = 640.0
+mouse_filter = 2
+
+[node name="Logo" type="TextureRect" parent="TitlePage/Page" unique_id=252032486]
+unique_name_in_owner = true
+self_modulate = Color(0.02, 0.01, 0, 1)
+layout_mode = 0
+offset_left = 60.0
+offset_top = 146.0
+offset_right = 1220.0
+offset_bottom = 354.0
+mouse_filter = 2
+texture = ExtResource("2_dc4i4")
+expand_mode = 1
+
+[node name="Line0" type="ColorRect" parent="TitlePage/Page" unique_id=1464358320]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 207.0
+offset_top = 569.0
+offset_right = 1076.0
+offset_bottom = 572.0
+mouse_filter = 2
+color = Color(0.02, 0.01, 0, 1)
+
+[node name="Line1" type="ColorRect" parent="TitlePage/Page" unique_id=693229991]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 207.0
+offset_top = 634.0
+offset_right = 1076.0
+offset_bottom = 637.0
+mouse_filter = 2
+color = Color(0.02, 0.01, 0, 1)
+
+[node name="Copyright" type="Label" parent="TitlePage/Page" unique_id=784431156]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 582.74286
+offset_right = 1452.76
+offset_bottom = 582.74286
+scale = Vector2(0.8810714, 0.996139)
+theme_override_fonts/font = ExtResource("3_e54dn")
+theme_override_font_sizes/font_size = 37
+theme_override_colors/font_color = Color(0.02, 0.01, 0, 1)
+text = "RIDGE RACER TYPE 4 - GODOT EDITION"
+horizontal_alignment = 1
+
+[node name="Star" type="Label" parent="TitlePage/Page" unique_id=905252592]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 477.7
+offset_top = 477.15714
+offset_right = 477.7
+offset_bottom = 477.15714
+scale = Vector2(0.98580444, 1.003663)
+theme_override_fonts/font = ExtResource("3_e54dn")
+theme_override_font_sizes/font_size = 39
+theme_override_colors/font_color = Color(0.02, 0.01, 0, 1)
+text = "*"
+
+[node name="Press" type="Label" parent="TitlePage/Page" unique_id=197302947]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 491.50128
+offset_top = 477.15714
+offset_right = 491.50128
+offset_bottom = 477.15714
+scale = Vector2(0.98580444, 1.003663)
+theme_override_fonts/font = ExtResource("3_e54dn")
+theme_override_font_sizes/font_size = 39
+theme_override_colors/font_color = Color(0.02, 0.01, 0, 1)
+text = "PRESS START BUTTON"
+
+[node name="Voice" type="AudioStreamPlayer" parent="." unique_id=385208856]
+unique_name_in_owner = true
+pitch_scale = 0.5

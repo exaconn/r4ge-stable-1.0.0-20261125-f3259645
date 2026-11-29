@@ -1,0 +1,304 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://data/menu/menu_theme.tres" id="1_lhq7i"]
+[ext_resource type="Script" path="res://scripts/home_menu.gd" id="2_yy0av"]
+[ext_resource type="Texture2D" path="res://data/menu/title_logo_r4ge_white.png" id="3_tr4f7"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="4_s7ko5"]
+[ext_resource type="Script" path="res://scripts/glow_layer.gd" id="5_6chlp"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Regular.ttf" id="20_regular"]
+[ext_resource type="FontFile" path="res://data/fonts/Orbitron.ttf" id="21_orbitron"]
+
+[sub_resource type="Shader" id="Shader_y2jiv"]
+code = "shader_type canvas_item;
+// darker towards the edges (the menu's buttons on the left stay readable)
+uniform float inner = 0.45;   // black share at the centre
+uniform float outer = 0.92;   // ... at the corners
+void fragment() {
+	vec2 p = (UV - 0.5) * vec2(1.6, 1.0);
+	float d = clamp(length(p) / 0.95, 0.0, 1.0);
+	COLOR = vec4(0.0, 0.0, 0.0, mix(inner, outer, smoothstep(0.15, 1.0, d)));
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8kdfd"]
+shader = SubResource("Shader_y2jiv")
+shader_parameter/inner = null
+shader_parameter/outer = null
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_006qm"]
+content_margin_left = 21.0
+bg_color = Color(0.2901961, 0.2901961, 0.2901961, 0.78431374)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_10iwk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ae0qk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3prug"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k4o2j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nibv0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hvx0t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0k336"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e8hk2"]
+
+[node name="HomeMenu" type="Control" unique_id=1906914997]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_lhq7i")
+script = ExtResource("2_yy0av")
+
+[node name="Background" type="ColorRect" parent="." unique_id=833705788]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="LoungeView" type="TextureRect" parent="." unique_id=1632378525]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Vignette" type="ColorRect" parent="." unique_id=193135317]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_8kdfd")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Logo" type="TextureRect" parent="." unique_id=697688149]
+unique_name_in_owner = true
+texture_filter = 4
+layout_mode = 0
+offset_left = 56.0
+offset_top = 56.0
+offset_right = 616.0
+offset_bottom = 150.4
+mouse_filter = 2
+texture = ExtResource("3_tr4f7")
+expand_mode = 1
+
+[node name="GrandPrix" type="Button" parent="." unique_id=689524303]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 232.0
+offset_right = 288.0
+offset_bottom = 268.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_10iwk")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+text = "Grand Prix"
+alignment = 0
+
+[node name="TimeAttack" type="Button" parent="." unique_id=683869868]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 275.0
+offset_right = 288.0
+offset_bottom = 311.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ae0qk")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+text = "Time Attack"
+alignment = 0
+
+[node name="ExtraTrial" type="Button" parent="." unique_id=1387253106]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 318.0
+offset_right = 288.0
+offset_bottom = 354.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3prug")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+text = "Extra Trial"
+alignment = 0
+
+[node name="VSBattle" type="Button" parent="." unique_id=1306009804]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 361.0
+offset_right = 288.0
+offset_bottom = 397.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_k4o2j")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+text = "VS Battle"
+alignment = 0
+
+[node name="LinkBattle" type="Button" parent="." unique_id=113683899]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 404.0
+offset_right = 288.0
+offset_bottom = 440.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nibv0")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+text = "Link Battle"
+alignment = 0
+
+[node name="Garage" type="Button" parent="." unique_id=905037553]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 447.0
+offset_right = 288.0
+offset_bottom = 483.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hvx0t")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+text = "Garage"
+alignment = 0
+
+[node name="Options" type="Button" parent="." unique_id=306565974]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 490.0
+offset_right = 288.0
+offset_bottom = 526.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0k336")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+text = "Options"
+alignment = 0
+
+[node name="Exit" type="Button" parent="." unique_id=826012263]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 533.0
+offset_right = 288.0
+offset_bottom = 569.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_006qm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e8hk2")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+text = "Exit"
+alignment = 0
+
+[node name="Glow" type="Control" parent="." unique_id=395779117]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5_6chlp")
+
+[node name="Version" type="Label" parent="." unique_id=677186221]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -72.0
+offset_right = -30.0
+offset_bottom = -50.0
+theme_override_fonts/font = ExtResource("20_regular")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 0.28)
+text = "v0.0.0"
+horizontal_alignment = 2
+
+[node name="Fade" type="ColorRect" parent="." unique_id=314711912]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

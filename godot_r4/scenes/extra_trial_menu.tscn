@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://7xtaajo3ccsl"]
+
+[ext_resource type="Theme" path="res://data/menu/menu_theme.tres" id="1_n5hvo"]
+[ext_resource type="Script" uid="uid://dmj7jqvbhrqo4" path="res://scripts/extra_trial_menu.gd" id="2_ro43r"]
+[ext_resource type="Script" uid="uid://in3mnlsmvaph" path="res://scripts/gp_card.gd" id="4_4dnbi"]
+[ext_resource type="FontFile" uid="uid://b2lmkg1s208bn" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="5_rl61g"]
+[ext_resource type="Script" uid="uid://dte0l7heb3a8a" path="res://scripts/keys_bar.gd" id="6_dff7q"]
+[ext_resource type="Script" uid="uid://b7rbawfckphk1" path="res://scripts/glow_layer.gd" id="7_qdla4"]
+[ext_resource type="PackedScene" path="res://scenes/menu_wait.tscn" id="8_07tyx"]
+
+[node name="ExtraTrialMenu" type="Control" unique_id=2088934475]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_n5hvo")
+script = ExtResource("2_ro43r")
+
+[node name="Background" type="ColorRect" parent="." unique_id=919805223]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="TeamPage" type="Control" parent="." unique_id=963307755]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Card0" type="Control" parent="TeamPage" unique_id=345581503]
+unique_name_in_owner = true
+texture_filter = 4
+anchors_preset = 0
+offset_left = 186.0
+offset_top = 84.0
+offset_right = 386.0
+offset_bottom = 304.0
+script = ExtResource("4_4dnbi")
+
+[node name="Count0" type="Label" parent="TeamPage" unique_id=1496991288]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 166.0
+offset_top = 314.0
+offset_right = 406.0
+offset_bottom = 342.0
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_rl61g")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Card1" type="Control" parent="TeamPage" unique_id=2026835397]
+unique_name_in_owner = true
+texture_filter = 4
+anchors_preset = 0
+offset_left = 422.0
+offset_top = 84.0
+offset_right = 622.0
+offset_bottom = 304.0
+script = ExtResource("4_4dnbi")
+
+[node name="Count1" type="Label" parent="TeamPage" unique_id=1474191407]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 402.0
+offset_top = 314.0
+offset_right = 642.0
+offset_bottom = 342.0
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_rl61g")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Card2" type="Control" parent="TeamPage" unique_id=581160095]
+unique_name_in_owner = true
+texture_filter = 4
+anchors_preset = 0
+offset_left = 658.0
+offset_top = 84.0
+offset_right = 858.0
+offset_bottom = 304.0
+script = ExtResource("4_4dnbi")
+
+[node name="Count2" type="Label" parent="TeamPage" unique_id=1426061057]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 638.0
+offset_top = 314.0
+offset_right = 878.0
+offset_bottom = 342.0
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_rl61g")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Card3" type="Control" parent="TeamPage" unique_id=1187881881]
+unique_name_in_owner = true
+texture_filter = 4
+anchors_preset = 0
+offset_left = 894.0
+offset_top = 84.0
+offset_right = 1094.0
+offset_bottom = 304.0
+script = ExtResource("4_4dnbi")
+
+[node name="Count3" type="Label" parent="TeamPage" unique_id=992057570]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 874.0
+offset_top = 314.0
+offset_right = 1114.0
+offset_bottom = 342.0
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_rl61g")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="TrialsBox" type="Control" parent="TeamPage" unique_id=716916979]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 140.0
+offset_top = 392.0
+offset_right = 1140.0
+offset_bottom = 608.0
+mouse_filter = 2
+
+[node name="Trial0" type="Label" parent="TeamPage/TrialsBox" unique_id=1129791662]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 32.0
+offset_top = 56.0
+offset_right = 968.0
+offset_bottom = 89.6
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_rl61g")
+theme_override_font_sizes/font_size = 24
+
+[node name="Trial1" type="Label" parent="TeamPage/TrialsBox" unique_id=2130015042]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 32.0
+offset_top = 94.0
+offset_right = 968.0
+offset_bottom = 127.6
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_rl61g")
+theme_override_font_sizes/font_size = 24
+
+[node name="Trial2" type="Label" parent="TeamPage/TrialsBox" unique_id=1434273150]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 32.0
+offset_top = 132.0
+offset_right = 968.0
+offset_bottom = 165.6
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_rl61g")
+theme_override_font_sizes/font_size = 24
+
+[node name="Trial3" type="Label" parent="TeamPage/TrialsBox" unique_id=224034900]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 32.0
+offset_top = 170.0
+offset_right = 968.0
+offset_bottom = 203.6
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_rl61g")
+theme_override_font_sizes/font_size = 24
+
+[node name="TrialsCaption" type="Label" parent="TeamPage/TrialsBox" unique_id=163472570]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 632.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_rl61g")
+theme_override_font_sizes/font_size = 20
+text = "TRIALS  ·  maker  →  course  ·  Rival STAGE 4 EXTRA"
+
+[node name="Locked" type="Label" parent="TeamPage/TrialsBox" unique_id=1564861066]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(936, 0)
+layout_mode = 0
+offset_left = 32.0
+offset_top = 70.0
+offset_right = 968.0
+offset_bottom = 190.0
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_rl61g")
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 2
+
+[node name="Keys" type="Control" parent="." unique_id=23073226]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("6_dff7q")
+
+[node name="Band" type="Control" parent="." unique_id=272894548]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("6_dff7q")
+top = true
+
+[node name="Glow" type="Control" parent="." unique_id=844774471]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("7_qdla4")
+
+[node name="Wait" parent="." unique_id=1796812453 instance=ExtResource("8_07tyx")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15

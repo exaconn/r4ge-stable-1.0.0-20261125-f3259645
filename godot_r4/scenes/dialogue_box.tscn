@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue_box.gd" id="1_fu8b5"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="2_tm68y"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Regular.ttf" id="3_regular"]
+
+[node name="DialogueBox" type="Control" unique_id=882967123]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_fu8b5")
+
+[node name="PictureEdge" type="ColorRect" parent="." unique_id=1404417263]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 189.0
+offset_top = 69.0
+offset_right = 1091.0
+offset_bottom = 460.0
+mouse_filter = 2
+color = Color(0.92, 0.92, 0.92, 1)
+
+[node name="OldBackground" type="TextureRect" parent="." unique_id=1811835641]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 192.0
+offset_top = 72.0
+offset_right = 1088.0
+offset_bottom = 520.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Background" type="TextureRect" parent="." unique_id=648524496]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 192.0
+offset_top = 72.0
+offset_right = 1088.0
+offset_bottom = 520.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shade" type="ColorRect" parent="." unique_id=2029817886]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 192.0
+offset_top = 72.0
+offset_right = 1088.0
+offset_bottom = 520.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Frame" type="Control" parent="." unique_id=181699999]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 460.0
+offset_right = 1104.0
+offset_bottom = 647.0
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=1102209203]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 515.0
+offset_top = 110.0
+offset_right = 765.0
+offset_bottom = 412.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="." unique_id=232959510]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 414.0
+offset_right = 840.0
+offset_bottom = 448.0
+theme_override_fonts/font = ExtResource("2_tm68y")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="." unique_id=733832043]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 211.0
+offset_top = 489.0
+offset_right = 1069.0
+offset_bottom = 629.0
+theme_override_fonts/font = ExtResource("3_regular")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 27
+
+[node name="Prompt" type="Label" parent="." unique_id=2093233357]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1058.0
+offset_top = 612.0
+offset_right = 1058.0
+offset_bottom = 612.0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "▼"

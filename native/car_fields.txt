@@ -1,0 +1,195 @@
+top_gear|int|4|drivetrain +0: last gear index
+e|ints||0x210: engine block, s16[16] at drivetrain +0x1c8
+chassis|ints||car child 001: half track, hub height, wheel z, susp rest, cam height, type, roll
+max_speed_kmh|int|0|
+pos_x|int|0|0x00  path << 8
+pos_z|int|0|0x08
+r_x|int|0|0x10  render space (4 x path)
+r_y|int|0|0x14
+r_z|int|0|0x18
+p_x|int|0|0x20  path units (pos >> 8, + pivot offset)
+p_y|int|0|0x24
+p_z|int|0|0x28
+vel_x|int|0|0x30
+vel_z|int|0|0x38
+off40|v3i||0x40  pivot offset (suspension rest + speed shift), rotated by the car matrix
+off60|v3i||0x60
+pitch|int|0|0x50
+yaw|int|0|0x54
+roll|int|0|0x58
+body|v3i||0x70  visual body position
+body_pitch|int|0|0x80
+body_yaw|int|0|0x82
+body_roll|int|0|0x84
+cc_y|int|0|0xcc  ground height at the pivot
+susp_dc|ints|0,0,0,0|0xdc..0xe2
+susp_e4|ints|0,0,0,0|0xe4..0xea
+drift_lat0|int|0|0xec
+seg|int|0|0xf0  path segment
+lat|int|0|0xf4  lateral offset (path units, + = right of the racing direction)
+wseg|ints|0,0,0,0|0xf8 wheel-pair segments
+wseg_prev|ints|0,0,0,0|0x100
+o108|int|0|suspension rest << 2
+o10c|int|0|(half track + 5) * 2
+o10e|int|0|0x28 - wheel z  (axle distance)
+cx|ints|0,0,0,0|0x110.. corner x (FL, FR, RL, RR)
+cz|ints|0,0,0,0|0x112.. corner z
+o120|int|0|0x120  half angle of the front corners (car/car collision side test)
+o122|int|0|0x122  half angle of the rear corners
+ring_p|ints||0x124 pitch samples [16]
+ring_r|ints||0x144 roll samples [16]
+sum164|int|0|
+sum166|int|0|
+sum168|int|0|
+sum16a|int|0|
+ring_i|int|16|0x16c
+along_frac|int|0|0x170 position in the segment (/1024)
+lat_norm|int|0|0x172 lateral / half width (/1024)
+wheel_steer|int|0|0x178
+wheel_spin|int|0|0x17c
+race_dist|int|0|0x184
+seg_remain|int|0|0x188
+lap_pos|int|0|0x18c  (0x184 + 0x188) mod lap length
+lap_pos_prev|int|0|0x190
+bounce_x|int|0|0x198
+bounce_z|int|0|0x19a
+bounce_on|int|0|0x19c
+bounce_t|int|0|0x19e
+wall_hit|int|0|0x1a0  corner index + 1 touching a wall
+shake_amp|int|0|0x1a2
+shake_type|int|0|0x1a4
+shake_t|int|0|0x1a5
+bump_t|int|0|0x1a7
+vis_1a8|int|0|
+vis_1aa|int|0|
+vis_1ac|int|0|visual pitch (suspension)
+vis_1ae|int|0|visual roll
+vis_1b0|int|0|
+vis_1b2|int|0|
+vis_1b4|int|0|
+vis_1b6|int|0|
+air|int|0|0x1b8  bit i = wheel i airborne, 0x100 = was airborne
+air_land|int|0|0x1ba
+air_t|ints|0,0,0,0|0x1bc
+air_vy|ints|0,0,0,0|0x1c4
+air_y0|ints|0,0,0,0|0x1cc
+vdir|int|0|0x1d4  direction of travel
+vdir_prev|int|0|0x1d6
+speed|int|0|0x1d8  km/h = speed * 0xa0 / 0x490
+speed_prev|int|0|0x1da
+lat_acc|int|0|0x1dc
+lon_acc|int|0|0x1de
+accel|int|0|0x1e0  drive force
+flags|int|272|0x1e4  0x10 = physics car, 0x100 = in-car view
+port|int|0|0x218 & 1: the pad of this player's car (0, the VS BATTLE's second player 1)
+backward|int|0|0x1ea
+path_h|int|0|0x1ec  path heading under the car
+surf|ints|0,0,0,0|0x1f0
+steer|int|0|0x200
+o21c|int|0|
+o21e|int|120|
+drifting|int|0|0x220
+power_cut|int|0|0x224
+upshift|int|0|0x226
+prev_gear|int|1|0x228
+steer_gain|int|0|0x22a
+shift_t|int|0|0x22c
+recover_t|int|0|0x230
+rpm_adj|int|0|0x234
+steer_dir|int|0|0x238
+yaw_div|int|4|0x23c
+drift_lat|int|0|0x23e
+drift_rev|int|0|0x244
+lift_t|int|0|0x248
+drift_e|int|0|0x24c  drift energy (drift ends below 0)
+drift_k|int|0|0x252
+drift_rate|int|0|0x254  yaw rate during the drift
+o258|int|0|
+launch|int|0|0x268  wheelspin at the start
+manual|int|0|0x278
+gear|int|1|0x27a
+rpm|int|0|0x27c
+rpm_step|int|0|0x280
+drift_thr|int|10000|0x288
+vmax|int|0|0x28c
+ai_vmax|int|256|0x2ec  rivals: top speed << 8 (also read by the integration and the wall response)
+yaw_tgt|int|0|0x290
+wheel_rpm|int|0|0x294  rpm * ratio
+mode|int|4|0x298  0 grip, 2 drift, 4 start
+thr_edge|int|0|0x29c
+brk_edge|int|0|0x29e
+throttle|int|0|0x2a0
+brake|int|0|0x2a2
+skid_on|int|0|FUN_8005119c: tyre squeal on/off, pitch (note << 7 | fine), volume 0..0x7f
+skid_pitch|int|0|
+skid_vol|int|0|
+snd_rpm|int|0|_DAT_800f4e20: engine note rpm, smoothed at the end of FUN_80023638
+snd_state|int|0|_DAT_800f2c64: 1 on the throttle (0x2a0 > 0x40, no gear change), 0 off
+in_steer|int|0|s8 analog
+in_thr|int|0|u8
+in_brk|int|0|u8
+in_flags|int|32|u8: 0xe0 = device type, 1 left, 2 right, 4 shift up, 8 shift down
+race_state|int|2|
+_wheel_h|ints|0,0,0,0|
+touched|int|0|contacts this car took part in (BenchmarkRace)
+index|int|1|flags & 0xf: rival number 1..7 (the player is car 0)
+rec|ints||the rival record (24 x s16)
+tmpl|ints||difficulty template (24 x s16)
+gear_count|int|5|0x2f0
+gear_accel|ints|0,0,0,0,0,0|0x2f4: per-gear acceleration x 4 (gear 0 = launch)
+shift|ints|0,0,0,0,0,0|0x300: upshift speeds
+turn_cap|int|0|0x30c: steering rate at low speed
+turn_fall|int|0|0x30e: speed / 8 where the rate has fallen to 0x10
+ramp_frames|int|0|0x310: start boost length (sign: how the boost adds up)
+ramp_gain|int|0|0x312
+launch_top|int|0|0x314: top speed at the start of the boost
+can_slide|int|0|0x318: slides through sharp bends
+block_gap|int|0|0x31e: gap under which the rival blocks the player behind it
+tgt_dx|int|0|0x224  target point - position
+tgt_dz|int|0|0x228
+line_mode|int|10|0x22c  0 = racing line, 10 = lane at lane_cur
+lane_cur|int|0|0x22e  lateral position aimed at (/1024 of the half width)
+lane_tgt|int|0|0x230
+line_lat|int|0|0x232  lateral position of the racing line here
+hold_t|int|0|0x234  frames before leaving a lane for the racing line
+ramp_t|int|0|0x238  start boost countdown
+braking|int|0|0x23a
+shift_wait|int|0|0x23c
+hit_t|int|0|0x23e  after a wall / car hit
+spd8|int|0|0x240  speed << 8
+accel_cmd|int|0|0x244
+throttle_on|int|0|0x248
+along_speed|int|0|0x24c  speed along the path
+engine_rpm|int|0|0x24a  engine note, 0..0x2800 (the x of the engine sound curves)
+rev_limit|int|0|0x250  on the grid: the note's turning point
+rev_step|int|0|0x252  on the grid: the note's change per frame
+rpm_track|int|0|0x254  once set the note follows the target directly
+gear_req|int|0|0x256
+gear_dir|int|0|0x258  last gear change (+1 up / -1 down)
+rpm_dip|int|0|0x25a  note drop of a downshift
+ai_gear|int|0|0x25c
+changing|int|0|0x25e  lane change in progress
+lane_delta|int|0|0x260
+turn_rate|int|0|0x262
+curv_main|int|0|0x264
+curv_neg|int|0|0x268
+curv_pos|int|0|0x26c
+curv_lane|int|0|0x270
+curv_max|int|0|0x274
+block_mode|int|0|0x27c  1 / 2 blocking towards a side, 3 back to the line
+steer_rate|int|0|0x280
+steer_avg|int|0|0x284
+err_prev|int|0|0x286
+slide_state|int|0|0x288
+slide_t|int|0|0x28a
+slide_len|int|0|0x28c
+slide_tgt|int|0|0x290
+slide_yaw|int|0|0x294  yaw << 12 during a slide
+slide_d|int|0|0x298
+slide_dist|int|0|0x29c
+slide_seg|int|0|0x2a0
+slide_mid|int|0|0x2a4
+slide_k|int|0|0x2b0
+slide_steer|int|0|0x2ac
+curve_a|ints|0,0,0,0,0,0|0x2bc
+curve_b|ints|0,0,0,0,0,0|0x2d4

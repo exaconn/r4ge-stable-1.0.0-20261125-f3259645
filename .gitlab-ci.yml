@@ -1,0 +1,101 @@
+# Builds the game (Linux and Windows, the "(data from the disc)" export presets, as the players' game: its data rebuilt from their disc image) on every push to devel and stable; a push
+# to stable also makes a release: both archives in the project's generic package registry, linked from the release.
+# The original game's data (R4.pck) is not part of it. Runner: the project runner tagged r4ge (docker executor, local
+# cache; the instance runners are off).
+# Caches: Godot and its export templates; the native module (godot-cpp, its build, the libraries), rebuilt only when
+# native/ or tools/build_native.sh change (a hash kept beside the build: GitLab's cache keys take 2 files at most).
+
+variables:
+  GODOT_VERSION: "4.7.2"
+  JOBS: "8"   # compile jobs (the server is shared)
+
+build:
+  image: debian:bookworm-slim
+  tags: [r4ge]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "devel" || $CI_COMMIT_BRANCH == "stable"
+    - if: $CI_PIPELINE_SOURCE == "web"
+  cache:
+    - key: godot-$GODOT_VERSION
+      paths: [.cache/godot]
+    - key: native-$GODOT_VERSION
+      paths: [native/godot-cpp, native/build, godot_r4/bin/libr4native.*]
+  script:
+    - apt-get update -qq
+    - >-
+      apt-get install -y -qq --no-install-recommends ca-certificates cmake ninja-build g++
+      g++-mingw-w64-x86-64-posix unzip zip jq curl python3 git >/dev/null
+    - update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
+    - update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
+
+    # Godot and the templates (1.3 GB) for these two platforms only
+    - |
+      G=$PWD/.cache/godot
+      URL=https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION-stable
+      if [ ! -x $G/godot ]; then
+        mkdir -p $G/templates
+        curl -sfL -o /tmp/godot.zip $URL/Godot_v$GODOT_VERSION-stable_linux.x86_64.zip
+        unzip -q -o /tmp/godot.zip -d /tmp/godot
+        mv /tmp/godot/Godot_v$GODOT_VERSION-stable_linux.x86_64 $G/godot
+        curl -sfL -o /tmp/templates.tpz $URL/Godot_v$GODOT_VERSION-stable_export_templates.tpz
+        unzip -q -j -o /tmp/templates.tpz 'templates/linux_*.x86_64' 'templates/windows_*_x86_64*' \
+          templates/version.txt -d $G/templates
+        rm -f /tmp/templates.tpz /tmp/godot.zip
+      fi
+      ln -sf $G/godot /usr/local/bin/godot
+      mkdir -p ~/.local/share/godot/export_templates
+      ln -sfn $G/templates ~/.local/share/godot/export_templates/$GODOT_VERSION.stable
+      godot --headless --version
+
+    # The native module, unless the cache holds it for these very sources
+    - |
+      H=$( (find native -path native/godot-cpp -prune -o -path native/build -prune -o -type f -print | sort | xargs sha256sum; \
+            sha256sum tools/build_native.sh; echo "$GODOT_VERSION") | sha256sum | cut -c1-64)
+      if [ "$(cat native/build/.sources 2>/dev/null)" = "$H" ] && ls godot_r4/bin/libr4native.linux.* godot_r4/bin/libr4native.windows.* >/dev/null 2>&1; then
+        echo "native module: cached ($H)"
+      else
+        tools/build_native.sh release linux
+        tools/build_native.sh release windows
+        echo "$H" > native/build/.sources
+      fi
+
+    - |
+      # the build's identity (NetLink.build_id): the LINK BATTLE refuses another one, the main menu shows it
+      echo "$CI_COMMIT_SHORT_SHA" > godot_r4/build_id.txt
+      godot --headless --path godot_r4 --import >/dev/null 2>&1 || true
+      mkdir -p out/linux out/windows
+      godot --headless --path godot_r4 --export-release "Linux (data from the disc)" "$PWD/out/linux/R4GE.x86_64"
+      godot --headless --path godot_r4 --export-release "Windows Desktop (data from the disc)" "$PWD/out/windows/R4GE.exe"
+      test -s out/linux/R4GE.pck && test -s out/windows/R4GE.pck
+      test -f out/linux/libr4native.linux.release.x86_64.so
+      test -f out/windows/libr4native.windows.release.x86_64.dll
+      # the name: the game's version (project.godot application/config/version), the day, the commit
+      GV=$(sed -n 's/^config\/version="\(.*\)"$/\1/p' godot_r4/project.godot)
+      test -n "$GV"
+      V=$GV-$(date -u +%Y%m%d)-$CI_COMMIT_SHORT_SHA
+      (cd out/linux && zip -qr ../R4GE-$V-linux.zip .)
+      (cd out/windows && zip -qr ../R4GE-$V-windows.zip .)
+      ls -l out
+
+    # Release (stable): the archives in the generic package registry, then the release (its tag made on this commit)
+    - |
+      [ "$CI_COMMIT_BRANCH" = stable ] || exit 0
+      PKG=$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/r4ge/$V
+      links='[]'
+      for f in out/*.zip; do
+        n=$(basename "$f")
+        curl -sf --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "$f" "$PKG/$n" >/dev/null
+        links=$(echo "$links" | jq --arg n "$n" --arg u "$PKG/$n" '. + [{name: $n, url: $u, link_type: "package"}]')
+      done
+      # the description: RELEASE_NOTES.md (if any), then how to start
+      notes=""
+      [ -f RELEASE_NOTES.md ] && notes="$(cat RELEASE_NOTES.md)"
+      body=$(jq -n --arg t "stable-$V" --arg v "$V" --arg c "$CI_COMMIT_SHA" --argjson l "$links" --arg n "$notes" \
+        '{tag_name: $t, ref: $c, name: ("R4GE-" + $v), assets: {links: $l},
+          description: ((if $n == "" then "" else $n + "\n\n---\n\n" end) + "Needs your own disc image of the game (US version, SLUS-00797): R4.bin beside the executable, or --disc=<path>. The first start builds R4.pck from it (1 to 2 minutes). See the README.")}')
+      curl -sf --header "JOB-TOKEN: $CI_JOB_TOKEN" --header "Content-Type: application/json" \
+        -d "$body" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/releases" | jq -r '"release " + .tag_name'
+  artifacts:
+    name: R4GE-$CI_COMMIT_SHORT_SHA
+    paths: [out/*.zip]
+    expire_in: 30 days   # the releases keep theirs in the package registry

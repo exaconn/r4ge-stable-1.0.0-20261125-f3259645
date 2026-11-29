@@ -1,0 +1,6 @@
+# Built by tools/build_native.sh (the workflow builds them)
+native/godot-cpp/
+native/build/
+godot_r4/bin/libr4native.*
+godot_r4/.godot/
+out/

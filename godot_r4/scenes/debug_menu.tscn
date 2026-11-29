@@ -1,0 +1,244 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://data/menu/menu_theme.tres" id="1_25fq2"]
+[ext_resource type="Script" path="res://scripts/debug_menu.gd" id="2_8wn32"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="3_7gmjx"]
+[ext_resource type="Script" path="res://scripts/car_picker.gd" id="4_der0t"]
+[ext_resource type="PackedScene" path="res://scenes/tests_tab.tscn" id="5_a23lj"]
+[ext_resource type="Script" path="res://scripts/keys_bar.gd" id="6_e27ac"]
+
+[node name="DebugMenu" type="Control" unique_id=1173527845]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_25fq2")
+script = ExtResource("2_8wn32")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1859942511]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.07, 0.1, 0.4)
+
+[node name="Page" type="VBoxContainer" parent="." unique_id=510021346]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 12.0
+offset_right = -24.0
+offset_bottom = -56.0
+theme_override_constants/separation = 6
+
+[node name="Columns" type="HBoxContainer" parent="Page" unique_id=2091824900]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="Race" type="VBoxContainer" parent="Page/Columns" unique_id=1032807254]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ModeRow" type="HBoxContainer" parent="Page/Columns/Race" unique_id=1910653063]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Page/Columns/Race/ModeRow" unique_id=1202010538]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Mode"
+
+[node name="Mode" type="OptionButton" parent="Page/Columns/Race/ModeRow" unique_id=433895597]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 4
+popup/item_0/text = "Time attack (alone): the 320 cars and the PAC-MAN"
+popup/item_0/id = 0
+popup/item_1/text = "Grand Prix: 7 AI rivals"
+popup/item_1/id = 1
+popup/item_2/text = "Extra Trial: a duel, in the rival's car"
+popup/item_2/id = 2
+popup/item_3/text = "Custom Race: its laps, AI level and cars"
+popup/item_3/id = 3
+
+[node name="CourseRow" type="HBoxContainer" parent="Page/Columns/Race" unique_id=391759973]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Page/Columns/Race/CourseRow" unique_id=639112732]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Course"
+
+[node name="Course" type="OptionButton" parent="Page/Columns/Race/CourseRow" unique_id=458324800]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GearboxRow" type="HBoxContainer" parent="Page/Columns/Race" unique_id=1497516809]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Page/Columns/Race/GearboxRow" unique_id=1680707376]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Gearbox"
+
+[node name="Gearbox" type="OptionButton" parent="Page/Columns/Race/GearboxRow" unique_id=1868382212]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 2
+popup/item_0/text = "Automatic"
+popup/item_0/id = 0
+popup/item_1/text = "Manual"
+popup/item_1/id = 1
+
+[node name="LapsRow" type="HBoxContainer" parent="Page/Columns/Race"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Page/Columns/Race/LapsRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Laps"
+
+[node name="Laps" type="OptionButton" parent="Page/Columns/Race/LapsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AiLevelRow" type="HBoxContainer" parent="Page/Columns/Race"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Page/Columns/Race/AiLevelRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "AI level"
+
+[node name="AiLevel" type="OptionButton" parent="Page/Columns/Race/AiLevelRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CarCountRow" type="HBoxContainer" parent="Page/Columns/Race"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Page/Columns/Race/CarCountRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Cars"
+
+[node name="CarCount" type="OptionButton" parent="Page/Columns/Race/CarCountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TeamRow" type="HBoxContainer" parent="Page/Columns/Race" unique_id=1556709550]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Page/Columns/Race/TeamRow" unique_id=1883372570]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Team"
+
+[node name="Team" type="OptionButton" parent="Page/Columns/Race/TeamRow" unique_id=945070709]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MakerRow" type="HBoxContainer" parent="Page/Columns/Race" unique_id=22278883]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Page/Columns/Race/MakerRow" unique_id=1828363848]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Maker"
+
+[node name="Maker" type="OptionButton" parent="Page/Columns/Race/MakerRow" unique_id=734649864]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 5
+popup/item_0/text = "All"
+popup/item_0/id = 0
+popup/item_1/text = "Assoluto"
+popup/item_1/id = 1
+popup/item_2/text = "Lizard"
+popup/item_2/id = 2
+popup/item_3/text = "Terrazi"
+popup/item_3/id = 3
+popup/item_4/text = "Age Solo"
+popup/item_4/id = 4
+
+[node name="StageRow" type="HBoxContainer" parent="Page/Columns/Race" unique_id=1650776052]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Page/Columns/Race/StageRow" unique_id=1860134054]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Stage"
+
+[node name="Stage" type="OptionButton" parent="Page/Columns/Race/StageRow" unique_id=1608043850]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 7
+popup/item_0/text = "All"
+popup/item_0/id = 0
+popup/item_1/text = "Stage 1"
+popup/item_1/id = 1
+popup/item_2/text = "Stage 2"
+popup/item_2/id = 2
+popup/item_3/text = "Stage 3"
+popup/item_3/id = 3
+popup/item_4/text = "Stage 4"
+popup/item_4/id = 4
+popup/item_5/text = "Stage 4 EXTRA"
+popup/item_5/id = 5
+popup/item_6/text = "BONUS"
+popup/item_6/id = 6
+
+[node name="Cars" type="ItemList" parent="Page/Columns/Race" unique_id=1136626149]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Car" type="VBoxContainer" parent="Page/Columns" unique_id=2037155267]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Picker" type="VBoxContainer" parent="Page/Columns/Car" unique_id=1298237849]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+script = ExtResource("4_der0t")
+
+[node name="Tests" parent="Page/Columns/Car" unique_id=1594043690 instance=ExtResource("5_a23lj")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Start" type="Button" parent="Page/Columns/Car" unique_id=1199167041]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7gmjx")
+theme_override_font_sizes/font_size = 24
+text = "Start"
+
+[node name="Keys" type="Control" parent="." unique_id=1783009311]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("6_e27ac")

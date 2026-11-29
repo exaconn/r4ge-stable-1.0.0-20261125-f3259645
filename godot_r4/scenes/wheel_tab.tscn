@@ -1,0 +1,525 @@
+[gd_scene format=3 uid="uid://lvfp7xuqm6sr"]
+
+[ext_resource type="Script" uid="uid://b3npacf6ebrr3" path="res://scripts/wheel_tab.gd" id="1_vre6y"]
+
+[node name="WheelTab" type="VBoxContainer" unique_id=577724529]
+theme_override_constants/separation = 8
+script = ExtResource("1_vre6y")
+
+[node name="Title" type="Label" parent="." unique_id=432275915]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "Steering wheel and force feedback"
+
+[node name="Enabled" type="CheckBox" parent="." unique_id=1478371285]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Steering wheel and force feedback enabled (off: completely disabled)"
+
+[node name="Body" type="VBoxContainer" parent="." unique_id=1288991102]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DeviceRow" type="HBoxContainer" parent="Body" unique_id=273495148]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Body/DeviceRow" unique_id=1107801922]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Device"
+
+[node name="Device" type="OptionButton" parent="Body/DeviceRow" unique_id=553721287]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Axes" type="GridContainer" parent="Body" unique_id=2014664842]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+columns = 4
+
+[node name="SteeringLabel" type="Label" parent="Body/Axes" unique_id=692474359]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Steering"
+
+[node name="SteeringAxis" type="OptionButton" parent="Body/Axes" unique_id=1643374185]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+metadata/axis = "steer"
+
+[node name="SteeringReversed" type="CheckBox" parent="Body/Axes" unique_id=216966912]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reversed"
+metadata/reversed = "steer"
+
+[node name="SteeringDetect" type="Button" parent="Body/Axes" unique_id=1146173405]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Detect (turn right)"
+metadata/detect = "steer"
+
+[node name="ThrottleLabel" type="Label" parent="Body/Axes" unique_id=1872950921]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Throttle"
+
+[node name="ThrottleAxis" type="OptionButton" parent="Body/Axes" unique_id=397561813]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+metadata/axis = "throttle"
+
+[node name="ThrottleNote" type="Label" parent="Body/Axes" unique_id=1647917093]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "(no press when choosing)"
+
+[node name="ThrottleDetect" type="Button" parent="Body/Axes" unique_id=1671813264]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Detect (press it down)"
+metadata/detect = "throttle"
+
+[node name="BrakeLabel" type="Label" parent="Body/Axes" unique_id=113631099]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Brake"
+
+[node name="BrakeAxis" type="OptionButton" parent="Body/Axes" unique_id=1055742839]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+metadata/axis = "brake"
+
+[node name="BrakeNote" type="Label" parent="Body/Axes" unique_id=160665050]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "(no press when choosing)"
+
+[node name="BrakeDetect" type="Button" parent="Body/Axes" unique_id=9089238]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Detect (press it down)"
+metadata/detect = "brake"
+
+[node name="Gears" type="HFlowContainer" parent="Body" unique_id=872543295]
+layout_mode = 2
+
+[node name="GearUp" type="Button" parent="Body/Gears" unique_id=451341526]
+layout_mode = 2
+text = "Gear up button"
+metadata/detect = "gear_up"
+
+[node name="GearDown" type="Button" parent="Body/Gears" unique_id=327819477]
+layout_mode = 2
+text = "Gear down button"
+metadata/detect = "gear_down"
+
+[node name="BtnStart" type="Button" parent="Body/Gears" unique_id=511004624]
+layout_mode = 2
+text = "Start / pause button"
+metadata/detect = "btn_start"
+
+[node name="BtnAccept" type="Button" parent="Body/Gears" unique_id=1526859847]
+layout_mode = 2
+text = "Confirm button"
+metadata/detect = "btn_accept"
+
+[node name="BtnBack" type="Button" parent="Body/Gears" unique_id=1305554336]
+layout_mode = 2
+text = "Back button"
+metadata/detect = "btn_back"
+
+[node name="BtnView" type="Button" parent="Body/Gears" unique_id=2081034698]
+layout_mode = 2
+text = "View button"
+metadata/detect = "btn_view"
+
+[node name="BtnRear" type="Button" parent="Body/Gears" unique_id=1964865924]
+layout_mode = 2
+text = "Rear view button"
+metadata/detect = "btn_rear"
+
+[node name="BtnHud" type="Button" parent="Body/Gears" unique_id=1739402215]
+layout_mode = 2
+text = "HUD button"
+metadata/detect = "btn_hud"
+
+[node name="BtnUp" type="Button" parent="Body/Gears" unique_id=2043082053]
+layout_mode = 2
+text = "Up button"
+metadata/detect = "btn_up"
+
+[node name="BtnDown" type="Button" parent="Body/Gears" unique_id=1393800033]
+layout_mode = 2
+text = "Down button"
+metadata/detect = "btn_down"
+
+[node name="BtnLeft" type="Button" parent="Body/Gears" unique_id=274209248]
+layout_mode = 2
+text = "Left button"
+metadata/detect = "btn_left"
+
+[node name="BtnRight" type="Button" parent="Body/Gears" unique_id=1865318340]
+layout_mode = 2
+text = "Right button"
+metadata/detect = "btn_right"
+
+[node name="BtnDecals" type="Button" parent="Body/Gears" unique_id=462621234]
+layout_mode = 2
+text = "Decals button"
+metadata/detect = "btn_decals"
+
+[node name="BtnGearbox" type="Button" parent="Body/Gears" unique_id=841975065]
+layout_mode = 2
+text = "Gearbox button"
+metadata/detect = "btn_gearbox"
+
+[node name="Hint" type="Label" parent="Body" unique_id=1059538515]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Curves" type="GridContainer" parent="Body" unique_id=444599992]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+columns = 2
+
+[node name="DegreesLabel" type="Label" parent="Body/Curves" unique_id=284021926]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Wheel rotation"
+metadata/degrees_label = true
+
+[node name="DegreesSlider" type="HSlider" parent="Body/Curves" unique_id=1575562785]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 180.0
+max_value = 900.0
+step = 10.0
+value = 900.0
+metadata/degrees = true
+
+[node name="DriverDegreesLabel" type="Label" parent="Body/Curves" unique_id=2134416531]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Rotation set in the wheel's driver"
+metadata/driver_degrees_label = true
+
+[node name="DriverDegreesSlider" type="HSlider" parent="Body/Curves" unique_id=880812259]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 180.0
+max_value = 2520.0
+step = 10.0
+value = 900.0
+metadata/driver_degrees = true
+
+[node name="SteerLabel" type="Label" parent="Body/Curves" unique_id=906140424]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Steering curve"
+metadata/curve_label = "steer"
+
+[node name="SteerSlider" type="HSlider" parent="Body/Curves" unique_id=1779446435]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/curve = "steer"
+
+[node name="SteerDzLabel" type="Label" parent="Body/Curves" unique_id=1170446830]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Steering dead zone"
+metadata/curve_label = "steer_dz"
+
+[node name="SteerDzSlider" type="HSlider" parent="Body/Curves" unique_id=1138415647]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 0.2
+step = 0.01
+metadata/curve = "steer_dz"
+
+[node name="ThrottleLabel" type="Label" parent="Body/Curves" unique_id=1889132153]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Throttle curve"
+metadata/curve_label = "throttle"
+
+[node name="ThrottleSlider" type="HSlider" parent="Body/Curves" unique_id=1290035494]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/curve = "throttle"
+
+[node name="BrakeLabel" type="Label" parent="Body/Curves" unique_id=911268744]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Brake curve"
+metadata/curve_label = "brake"
+
+[node name="BrakeSlider" type="HSlider" parent="Body/Curves" unique_id=1458579333]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/curve = "brake"
+
+[node name="ThrottleDzLabel" type="Label" parent="Body/Curves" unique_id=103758774]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Throttle dead zone"
+metadata/curve_label = "throttle_dz"
+
+[node name="ThrottleDzSlider" type="HSlider" parent="Body/Curves" unique_id=1562175583]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 0.3
+step = 0.01
+metadata/curve = "throttle_dz"
+
+[node name="BrakeDzLabel" type="Label" parent="Body/Curves" unique_id=741132433]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Brake dead zone"
+metadata/curve_label = "brake_dz"
+
+[node name="BrakeDzSlider" type="HSlider" parent="Body/Curves" unique_id=1738706420]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 0.3
+step = 0.01
+metadata/curve = "brake_dz"
+
+[node name="ForceFeedback" type="CheckBox" parent="Body" unique_id=1212870300]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Force feedback"
+
+[node name="GainLabel" type="Label" parent="Body" unique_id=386392196]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+
+[node name="Gain" type="HSlider" parent="Body" unique_id=2101763237]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.1
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Effects" type="GridContainer" parent="Body" unique_id=621341884]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+columns = 2
+
+[node name="MinLabel" type="Label" parent="Body/Effects" unique_id=1848000793]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Minimum force"
+metadata/ff_min_label = true
+
+[node name="MinSlider" type="HSlider" parent="Body/Effects" unique_id=845204484]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 0.3
+step = 0.01
+metadata/ff_min = true
+
+[node name="StopsLabel" type="Label" parent="Body/Effects" unique_id=1525686433]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "End stops"
+metadata/ff_stops_label = true
+
+[node name="StopsSlider" type="HSlider" parent="Body/Effects" unique_id=1972275849]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+metadata/ff_stops = true
+
+[node name="PullLabel" type="Label" parent="Body/Effects" unique_id=116723545]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Pull to the centre"
+metadata/effect_label = "pull"
+
+[node name="PullSlider" type="HSlider" parent="Body/Effects" unique_id=1490290659]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/effect = "pull"
+
+[node name="PullCentringLabel" type="Label" parent="Body/Effects" unique_id=2130223184]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "  Centring"
+metadata/pull_part_label = "centre"
+
+[node name="PullCentringSlider" type="HSlider" parent="Body/Effects" unique_id=1861861089]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/pull_part = "centre"
+
+[node name="PullBrakingLabel" type="Label" parent="Body/Effects" unique_id=320086542]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "  Braking"
+metadata/pull_part_label = "brake"
+
+[node name="PullBrakingSlider" type="HSlider" parent="Body/Effects" unique_id=2007751744]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/pull_part = "brake"
+
+[node name="PullDriftLabel" type="Label" parent="Body/Effects" unique_id=2110177633]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "  Drift"
+metadata/pull_part_label = "drift"
+
+[node name="PullDriftSlider" type="HSlider" parent="Body/Effects" unique_id=1386662028]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/pull_part = "drift"
+
+[node name="PullJitterLabel" type="Label" parent="Body/Effects" unique_id=679542592]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "  Jitter"
+metadata/pull_part_label = "jitter"
+
+[node name="PullJitterSlider" type="HSlider" parent="Body/Effects" unique_id=1440547082]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/pull_part = "jitter"
+
+[node name="KerbLabel" type="Label" parent="Body/Effects" unique_id=510185400]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Rumble strips"
+metadata/effect_label = "kerb"
+
+[node name="KerbSlider" type="HSlider" parent="Body/Effects" unique_id=1643553523]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/effect = "kerb"
+
+[node name="HitLabel" type="Label" parent="Body/Effects" unique_id=396865632]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Hits"
+metadata/effect_label = "hit"
+
+[node name="HitSlider" type="HSlider" parent="Body/Effects" unique_id=1382474092]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/effect = "hit"
+
+[node name="HoldLabel" type="Label" parent="Body/Effects" unique_id=248460104]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "Held when stopped"
+metadata/effect_label = "hold"
+
+[node name="HoldSlider" type="HSlider" parent="Body/Effects" unique_id=1340189701]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.05
+value = 1.0
+metadata/effect = "hold"
+
+[node name="Invert" type="CheckBox" parent="Body" unique_id=1871645104]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Force the other way round (if the wheel pushes away from the centre)"
+
+[node name="Tests" type="HBoxContainer" parent="Body" unique_id=1715653172]
+layout_mode = 2
+
+[node name="PushLeft" type="Button" parent="Body/Tests" unique_id=722993267]
+layout_mode = 2
+text = "Push left"
+metadata/push = -0.6
+
+[node name="PushRight" type="Button" parent="Body/Tests" unique_id=1777168604]
+layout_mode = 2
+text = "Push right"
+metadata/push = 0.6
+
+[node name="Status" type="Label" parent="Body" unique_id=985217414]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 2
+
+[node name="Live" type="Label" parent="Body" unique_id=674795847]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 2
+
+[node name="Raw" type="Label" parent="Body" unique_id=880022414]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+autowrap_mode = 2

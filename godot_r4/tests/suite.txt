@@ -1,0 +1,101 @@
+# Test suite run by tests/run_suite.sh (res://tests/<name>.gd): a line per job, "[realtime] [headless] name[:-- args]", tests
+# started together joined by " & "; "realtime": at the real pace (sound, wall-clock timings), "headless": nothing drawn
+# (see run_suite.sh). Lines starting with # and blank lines are skipped.
+headless cam_rear_test
+capture_test:-- --course=15
+headless collision_test
+headless course_switch_test
+realtime headless determinism_test
+dialogue_test
+headless drift_test
+extra_trial_test:-- --notitle
+fixes_test:-- --notitle
+headless gp_back_test:-- --notitle
+gp_card_test
+gp_over_test
+headless gp_season_test
+headless gp_test
+grand_prix_test:-- --notitle
+hud_test:-- --race --autopilot --course=9 --noloading
+realtime interp_test:-- --course=1 --autopilot
+headless lighting_test
+headless lights_test
+link_menu_test:-- --notitle --host & link_menu_test:-- --notitle --guest
+realtime headless link_test:-- --host & link_test:-- --guest --lag
+realtime lounge_test:-- --notitle
+realtime menu_stick_test:-- --notitle
+headless music_go_test
+headless name_test
+options_test:-- --notitle
+cheat_tab_test:-- --notitle
+headless orbit_test
+headless pad_layout_test
+pause_test:-- --gp --incar --autopilot
+perf_overlay_test:-- --notitle
+preview_test
+headless quit_test
+race_keys_test
+headless race_sound_test
+refl_test
+realtime rules_test
+headless rumble_test
+headless sim_test
+time_attack_test:-- --notitle
+best_lap_test
+best_lap_test:-- --classic
+custom_cars_test:-- --notitle
+headless title_test
+truck_detail_test
+truck_rear_test
+truck_test
+truck_test:-- --projected
+vs_menu_test:-- --notitle
+vs_menu_test:-- --notitle --four
+vs_test
+realtime headless wheel_ff_test
+realtime headless wheel_dpad_test
+wheel_tab_test:-- --notitle
+headless hood_slot_test:-- --race --noloading --autopilot
+wheel_rim_test
+realtime debug_overlay_test:-- --notitle
+realtime headless view_press_test:-- --race --noloading --autopilot
+headless wheel_order_test
+headless wheel_gap_test
+refl_rates_test:-- --notitle --autopilot
+gp_dialog_layout_test
+rear_lights_test:-- --notitle
+menu_car_test
+headless mode_music_test:-- --notitle
+car_beam_test:-- --notitle
+headless stick_view_test
+headless stick_view_test:-- gp
+shadow_view:-- --course=1 --style=1 --car=0069 --top --shots=150
+shadow_view:-- --course=9 --style=2 --shots=150,600
+headless shuffle_replay_test
+headless shuffle_replay_test:-- --noshuffle
+shadow_lod_test
+benchmark_test:-- --fast
+benchmark_menu_test:-- --notitle --abort
+benchmark_test:-- --scene=2 --fast
+headless debug_mode_test:-- --notitle
+headless debug_mode_test:-- --notitle --no-debug
+lod_preview_test:-- --notitle
+shadow_view:-- --course=1 --style=0 --car=0106 --front --shots=150
+headless physics_golden
+raw_assets_test
+headless xa_music_test
+headless rebuild_unpack_test
+headless rebuild_test
+rebuild_screen_test
+contrail_test
+contrail_test:-- --course=1 --actor=4
+contrail_test:-- --course=13 --actor=3
+road_warp_test
+heli_spot_test:-- --course=5
+hud_gear_test
+hud_gear_test:-- --classic
+headless restart_reset_test
+headless custom_race_test:-- --notitle --autopilot
+headless review_checks_test
+realtime headless link_build_test:-- --host & link_build_test:-- --guest
+realtime headless link_build_test:-- --host --port=24561 & link_build_test:-- --guest --other --port=24561

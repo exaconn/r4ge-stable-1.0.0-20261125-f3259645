@@ -1,0 +1,1987 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://data/menu/menu_theme.tres" id="1_lpsh4"]
+[ext_resource type="Script" path="res://scripts/garage_menu.gd" id="2_n1ijd"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="3_78ekq"]
+[ext_resource type="Script" path="res://scripts/keys_bar.gd" id="4_tqjeb"]
+[ext_resource type="Script" path="res://scripts/glow_layer.gd" id="5_tj21n"]
+
+[sub_resource type="Environment" id="Environment_4vtqo"]
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.55, 0.6, 1)
+
+[node name="GarageMenu" type="Control" unique_id=507529711]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_lpsh4")
+script = ExtResource("2_n1ijd")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1464761569]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.72)
+
+[node name="TrophyViewport" type="SubViewport" parent="." unique_id=1029915063]
+unique_name_in_owner = true
+own_world_3d = true
+transparent_bg = true
+msaa_3d = 2
+size = Vector2i(250, 226)
+
+[node name="Environment" type="WorldEnvironment" parent="TrophyViewport" unique_id=1630845516]
+environment = SubResource("Environment_4vtqo")
+
+[node name="Light0" type="DirectionalLight3D" parent="TrophyViewport" unique_id=1322795731]
+transform = Transform3D(0.7682213, -0.42727435, 0.4767313, 0, 0.74467814, 0.66742384, -0.6401844, -0.5127292, 0.5720776, 0, 0, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.3
+
+[node name="Light1" type="DirectionalLight3D" parent="TrophyViewport" unique_id=1347167160]
+transform = Transform3D(-0.5812382, 0.18427435, -0.7925939, 0, 0.9740215, 0.2264554, 0.81373346, 0.13162453, -0.5661385, 0, 0, 0)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.6
+
+[node name="Trophy" type="MeshInstance3D" parent="TrophyViewport" unique_id=1512332782]
+unique_name_in_owner = true
+
+[node name="Camera" type="Camera3D" parent="TrophyViewport" unique_id=10906217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.4)
+fov = 30.0
+
+[node name="TrophyView" type="TextureRect" parent="." unique_id=1296159007]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 492.0
+offset_top = 92.0
+offset_right = 742.0
+offset_bottom = 318.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ProgressBox" type="Control" parent="." unique_id=1690618862]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 64.0
+offset_right = 460.0
+offset_bottom = 326.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="ProgressBox" unique_id=2147049332]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 20.0
+offset_bottom = 10.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "PROGRESS"
+
+[node name="PlayerName" type="Label" parent="ProgressBox" unique_id=1925684793]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 400.0
+offset_bottom = 33.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(2.2, 0.28599998, 0.154, 1)
+horizontal_alignment = 2
+
+[node name="WinsCaption" type="Label" parent="ProgressBox" unique_id=1254369974]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 20.0
+offset_bottom = 50.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "Grand Prix won"
+
+[node name="Wins" type="Label" parent="ProgressBox" unique_id=1944163523]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 400.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "0"
+horizontal_alignment = 2
+
+[node name="CarsCaption" type="Label" parent="ProgressBox" unique_id=272020390]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 84.0
+offset_right = 20.0
+offset_bottom = 84.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "Cars in the garage"
+
+[node name="CarsCount" type="Label" parent="ProgressBox" unique_id=1323630793]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 84.0
+offset_right = 400.0
+offset_bottom = 107.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 2
+
+[node name="CarsBar" type="ColorRect" parent="ProgressBox" unique_id=1610112069]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 114.0
+offset_right = 400.0
+offset_bottom = 120.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBarFill" type="ColorRect" parent="ProgressBox/CarsBar" unique_id=434945031]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="TrophiesCaption" type="Label" parent="ProgressBox" unique_id=1211969604]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 124.0
+offset_right = 20.0
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "Trophies"
+
+[node name="TrophiesCount" type="Label" parent="ProgressBox" unique_id=761722071]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 124.0
+offset_right = 400.0
+offset_bottom = 147.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 2
+
+[node name="TrophiesBar" type="ColorRect" parent="ProgressBox" unique_id=552184843]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 154.0
+offset_right = 400.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="TrophiesBarFill" type="ColorRect" parent="ProgressBox/TrophiesBar" unique_id=219222127]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="EtCaption" type="Label" parent="ProgressBox" unique_id=1387218400]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 164.0
+offset_right = 20.0
+offset_bottom = 164.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "Extra Trials won"
+
+[node name="EtCount" type="Label" parent="ProgressBox" unique_id=317300985]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 164.0
+offset_right = 400.0
+offset_bottom = 187.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 2
+
+[node name="EtBar" type="ColorRect" parent="ProgressBox" unique_id=11966950]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 194.0
+offset_right = 400.0
+offset_bottom = 200.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="EtBarFill" type="ColorRect" parent="ProgressBox/EtBar" unique_id=1439545484]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Pacman" type="Label" parent="ProgressBox" unique_id=1645254936]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 204.0
+offset_right = 20.0
+offset_bottom = 204.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="EtTeamsCaption" type="Label" parent="ProgressBox" unique_id=120755859]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 232.0
+offset_right = 20.0
+offset_bottom = 232.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "Extra Trial"
+
+[node name="EtTeam0" type="ColorRect" parent="ProgressBox" unique_id=1597979833]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 150.0
+offset_top = 232.0
+offset_right = 206.0
+offset_bottom = 258.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="EtTeamLabel0" type="Label" parent="ProgressBox/EtTeam0" unique_id=2020867559]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 3.0
+offset_right = 56.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+text = "DRT"
+horizontal_alignment = 1
+
+[node name="EtTeam1" type="ColorRect" parent="ProgressBox" unique_id=376368556]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 214.0
+offset_top = 232.0
+offset_right = 270.0
+offset_bottom = 258.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="EtTeamLabel1" type="Label" parent="ProgressBox/EtTeam1" unique_id=1259240044]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 3.0
+offset_right = 56.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+text = "MMM"
+horizontal_alignment = 1
+
+[node name="EtTeam2" type="ColorRect" parent="ProgressBox" unique_id=1575442096]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 278.0
+offset_top = 232.0
+offset_right = 334.0
+offset_bottom = 258.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="EtTeamLabel2" type="Label" parent="ProgressBox/EtTeam2" unique_id=539514172]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 3.0
+offset_right = 56.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+text = "PRC"
+horizontal_alignment = 1
+
+[node name="EtTeam3" type="ColorRect" parent="ProgressBox" unique_id=1269984728]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 342.0
+offset_top = 232.0
+offset_right = 398.0
+offset_bottom = 258.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="EtTeamLabel3" type="Label" parent="ProgressBox/EtTeam3" unique_id=552551097]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 3.0
+offset_right = 56.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+text = "RTS"
+horizontal_alignment = 1
+
+[node name="TrophyBox" type="Control" parent="." unique_id=1396672471]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 480.0
+offset_top = 64.0
+offset_right = 1240.0
+offset_bottom = 326.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="TrophyBox" unique_id=488822950]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 20.0
+offset_bottom = 10.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "TROPHIES"
+
+[node name="Slot0" type="ColorRect" parent="TrophyBox" unique_id=1296447667]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 280.0
+offset_top = 36.0
+offset_right = 342.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="SlotNum0" type="Label" parent="TrophyBox/Slot0" unique_id=866710786]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 4.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+text = "1"
+
+[node name="SlotCount0" type="Label" parent="TrophyBox/Slot0" unique_id=639006566]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 28.0
+offset_right = 54.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+text = "—"
+horizontal_alignment = 2
+
+[node name="Slot1" type="ColorRect" parent="TrophyBox" unique_id=1772947569]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 350.0
+offset_top = 36.0
+offset_right = 412.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="SlotNum1" type="Label" parent="TrophyBox/Slot1" unique_id=502413926]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 4.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+text = "2"
+
+[node name="SlotCount1" type="Label" parent="TrophyBox/Slot1" unique_id=1093513253]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 28.0
+offset_right = 54.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+text = "—"
+horizontal_alignment = 2
+
+[node name="Slot2" type="ColorRect" parent="TrophyBox" unique_id=1377305307]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 420.0
+offset_top = 36.0
+offset_right = 482.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="SlotNum2" type="Label" parent="TrophyBox/Slot2" unique_id=546391563]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 4.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+text = "3"
+
+[node name="SlotCount2" type="Label" parent="TrophyBox/Slot2" unique_id=602626715]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 28.0
+offset_right = 54.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+text = "—"
+horizontal_alignment = 2
+
+[node name="Slot3" type="ColorRect" parent="TrophyBox" unique_id=635753970]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 280.0
+offset_top = 98.0
+offset_right = 342.0
+offset_bottom = 152.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="SlotNum3" type="Label" parent="TrophyBox/Slot3" unique_id=2024222189]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 4.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+text = "4"
+
+[node name="SlotCount3" type="Label" parent="TrophyBox/Slot3" unique_id=533298043]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 28.0
+offset_right = 54.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+text = "—"
+horizontal_alignment = 2
+
+[node name="Slot4" type="ColorRect" parent="TrophyBox" unique_id=1544034720]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 350.0
+offset_top = 98.0
+offset_right = 412.0
+offset_bottom = 152.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="SlotNum4" type="Label" parent="TrophyBox/Slot4" unique_id=293958648]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 4.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+text = "5"
+
+[node name="SlotCount4" type="Label" parent="TrophyBox/Slot4" unique_id=245407427]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 28.0
+offset_right = 54.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+text = "—"
+horizontal_alignment = 2
+
+[node name="Slot5" type="ColorRect" parent="TrophyBox" unique_id=1383711619]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 420.0
+offset_top = 98.0
+offset_right = 482.0
+offset_bottom = 152.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="SlotNum5" type="Label" parent="TrophyBox/Slot5" unique_id=1056678458]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 4.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+text = "6"
+
+[node name="SlotCount5" type="Label" parent="TrophyBox/Slot5" unique_id=1854566966]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 28.0
+offset_right = 54.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+text = "—"
+horizontal_alignment = 2
+
+[node name="Slot6" type="ColorRect" parent="TrophyBox" unique_id=152883525]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 280.0
+offset_top = 160.0
+offset_right = 342.0
+offset_bottom = 214.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="SlotNum6" type="Label" parent="TrophyBox/Slot6" unique_id=1148314500]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 4.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+text = "7"
+
+[node name="SlotCount6" type="Label" parent="TrophyBox/Slot6" unique_id=547148229]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 28.0
+offset_right = 54.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+text = "—"
+horizontal_alignment = 2
+
+[node name="Slot7" type="ColorRect" parent="TrophyBox" unique_id=3945311]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 350.0
+offset_top = 160.0
+offset_right = 412.0
+offset_bottom = 214.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="SlotNum7" type="Label" parent="TrophyBox/Slot7" unique_id=1381791238]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 4.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+text = "8"
+
+[node name="SlotCount7" type="Label" parent="TrophyBox/Slot7" unique_id=604687779]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 28.0
+offset_right = 54.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+text = "—"
+horizontal_alignment = 2
+
+[node name="Slot8" type="ColorRect" parent="TrophyBox" unique_id=1300970226]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 420.0
+offset_top = 160.0
+offset_right = 482.0
+offset_bottom = 214.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="SlotNum8" type="Label" parent="TrophyBox/Slot8" unique_id=1747010733]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 4.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+text = "9"
+
+[node name="SlotCount8" type="Label" parent="TrophyBox/Slot8" unique_id=1868631834]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 28.0
+offset_right = 54.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+text = "—"
+horizontal_alignment = 2
+
+[node name="TrophyName" type="Label" parent="TrophyBox" unique_id=220419505]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 500.0
+offset_top = 34.0
+offset_right = 500.0
+offset_bottom = 34.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="TrophyWon" type="Label" parent="TrophyBox" unique_id=2135288646]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 500.0
+offset_top = 73.0
+offset_right = 500.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.55, 0.55, 0.55, 1)
+
+[node name="HowA" type="Label" parent="TrophyBox" unique_id=754721451]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 500.0
+offset_top = 117.0
+offset_right = 500.0
+offset_bottom = 117.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="HowB" type="Label" parent="TrophyBox" unique_id=2029326820]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 500.0
+offset_top = 139.0
+offset_right = 500.0
+offset_bottom = 139.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "(not in car 18)"
+
+[node name="HowLine" type="Label" parent="TrophyBox" unique_id=2088099313]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(244, 0)
+layout_mode = 0
+offset_left = 500.0
+offset_top = 141.0
+offset_right = 744.0
+offset_bottom = 250.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 2
+
+[node name="RecordsBox" type="Control" parent="." unique_id=376654216]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 342.0
+offset_right = 640.0
+offset_bottom = 660.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="RecordsBox" unique_id=1872870028]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 20.0
+offset_bottom = 10.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "RECORDS"
+
+[node name="TimeAttack" type="Label" parent="RecordsBox" unique_id=1296751078]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "TIME ATTACK"
+
+[node name="GrandPrix" type="Label" parent="RecordsBox" unique_id=1691731922]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 20.0
+offset_right = 440.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "GRAND PRIX"
+
+[node name="Column0" type="Label" parent="RecordsBox" unique_id=1133316533]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 43.0
+offset_right = 250.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+text = "tour"
+
+[node name="Column1" type="Label" parent="RecordsBox" unique_id=56276700]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 43.0
+offset_right = 340.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+text = "course"
+
+[node name="Column2" type="Label" parent="RecordsBox" unique_id=968384230]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 43.0
+offset_right = 440.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+text = "tour"
+
+[node name="Column3" type="Label" parent="RecordsBox" unique_id=1371333169]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 43.0
+offset_right = 520.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+text = "course"
+
+[node name="Course0" type="Label" parent="RecordsBox" unique_id=2058420733]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 67.0
+offset_right = 20.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "HELTER SKELTER"
+
+[node name="Rec0_0" type="Label" parent="RecordsBox" unique_id=795587413]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 68.0
+offset_right = 250.0
+offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec0_1" type="Label" parent="RecordsBox" unique_id=1780283141]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 68.0
+offset_right = 340.0
+offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec0_2" type="Label" parent="RecordsBox" unique_id=1396100991]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 68.0
+offset_right = 440.0
+offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec0_3" type="Label" parent="RecordsBox" unique_id=1611854989]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 520.0
+offset_top = 68.0
+offset_right = 520.0
+offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Course1" type="Label" parent="RecordsBox" unique_id=489326781]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 95.0
+offset_right = 20.0
+offset_bottom = 95.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "OUT OF BLUE"
+
+[node name="Rec1_0" type="Label" parent="RecordsBox" unique_id=707276261]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 96.0
+offset_right = 250.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec1_1" type="Label" parent="RecordsBox" unique_id=2004174159]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 96.0
+offset_right = 340.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec1_2" type="Label" parent="RecordsBox" unique_id=468931598]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 96.0
+offset_right = 440.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec1_3" type="Label" parent="RecordsBox" unique_id=1645109838]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 520.0
+offset_top = 96.0
+offset_right = 520.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Course2" type="Label" parent="RecordsBox" unique_id=2060699424]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 123.0
+offset_right = 20.0
+offset_bottom = 123.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "EDGE OF THE EARTH"
+
+[node name="Rec2_0" type="Label" parent="RecordsBox" unique_id=275785731]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 124.0
+offset_right = 250.0
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec2_1" type="Label" parent="RecordsBox" unique_id=843620188]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 124.0
+offset_right = 340.0
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec2_2" type="Label" parent="RecordsBox" unique_id=931553918]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 124.0
+offset_right = 440.0
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec2_3" type="Label" parent="RecordsBox" unique_id=1970501804]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 520.0
+offset_top = 124.0
+offset_right = 520.0
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Course3" type="Label" parent="RecordsBox" unique_id=607905957]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 151.0
+offset_right = 20.0
+offset_bottom = 151.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "BRIGHTEST NITE"
+
+[node name="Rec3_0" type="Label" parent="RecordsBox" unique_id=394936331]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 152.0
+offset_right = 250.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec3_1" type="Label" parent="RecordsBox" unique_id=1097964148]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 152.0
+offset_right = 340.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec3_2" type="Label" parent="RecordsBox" unique_id=1067217642]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 152.0
+offset_right = 440.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec3_3" type="Label" parent="RecordsBox" unique_id=435092185]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 520.0
+offset_top = 152.0
+offset_right = 520.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Course4" type="Label" parent="RecordsBox" unique_id=387371720]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 179.0
+offset_right = 20.0
+offset_bottom = 179.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "WONDERHILL"
+
+[node name="Rec4_0" type="Label" parent="RecordsBox" unique_id=1826755524]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 180.0
+offset_right = 250.0
+offset_bottom = 180.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec4_1" type="Label" parent="RecordsBox" unique_id=1096623075]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 180.0
+offset_right = 340.0
+offset_bottom = 180.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec4_2" type="Label" parent="RecordsBox" unique_id=2111866775]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 180.0
+offset_right = 440.0
+offset_bottom = 180.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec4_3" type="Label" parent="RecordsBox" unique_id=1318415641]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 520.0
+offset_top = 180.0
+offset_right = 520.0
+offset_bottom = 180.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Course5" type="Label" parent="RecordsBox" unique_id=490494902]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 207.0
+offset_right = 20.0
+offset_bottom = 207.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "HEAVEN AND HELL"
+
+[node name="Rec5_0" type="Label" parent="RecordsBox" unique_id=2105839932]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 208.0
+offset_right = 250.0
+offset_bottom = 208.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec5_1" type="Label" parent="RecordsBox" unique_id=32568708]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 208.0
+offset_right = 340.0
+offset_bottom = 208.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec5_2" type="Label" parent="RecordsBox" unique_id=254912247]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 208.0
+offset_right = 440.0
+offset_bottom = 208.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec5_3" type="Label" parent="RecordsBox" unique_id=471007221]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 520.0
+offset_top = 208.0
+offset_right = 520.0
+offset_bottom = 208.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Course6" type="Label" parent="RecordsBox" unique_id=1201120148]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 235.0
+offset_right = 20.0
+offset_bottom = 235.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "PHANTOMILE"
+
+[node name="Rec6_0" type="Label" parent="RecordsBox" unique_id=1044310843]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 236.0
+offset_right = 250.0
+offset_bottom = 236.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec6_1" type="Label" parent="RecordsBox" unique_id=1851946763]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 236.0
+offset_right = 340.0
+offset_bottom = 236.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec6_2" type="Label" parent="RecordsBox" unique_id=828932388]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 236.0
+offset_right = 440.0
+offset_bottom = 236.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec6_3" type="Label" parent="RecordsBox" unique_id=836854859]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 520.0
+offset_top = 236.0
+offset_right = 520.0
+offset_bottom = 236.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Course7" type="Label" parent="RecordsBox" unique_id=1322461438]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 263.0
+offset_right = 20.0
+offset_bottom = 263.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "SHOOTING HOOPS"
+
+[node name="Rec7_0" type="Label" parent="RecordsBox" unique_id=1095722949]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 264.0
+offset_right = 250.0
+offset_bottom = 264.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec7_1" type="Label" parent="RecordsBox" unique_id=1669504060]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 264.0
+offset_right = 340.0
+offset_bottom = 264.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec7_2" type="Label" parent="RecordsBox" unique_id=340417379]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 264.0
+offset_right = 440.0
+offset_bottom = 264.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Rec7_3" type="Label" parent="RecordsBox" unique_id=1170753941]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 520.0
+offset_top = 264.0
+offset_right = 520.0
+offset_bottom = 264.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="CarsBox" type="Control" parent="." unique_id=222060375]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 660.0
+offset_top = 342.0
+offset_right = 1240.0
+offset_bottom = 660.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="CarsBox" unique_id=351500359]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 20.0
+offset_bottom = 10.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "CARS"
+
+[node name="Maker0" type="Label" parent="CarsBox" unique_id=643941205]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 50.0
+offset_right = 210.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "ASSOLUTO"
+horizontal_alignment = 1
+
+[node name="Maker1" type="Label" parent="CarsBox" unique_id=693468929]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 50.0
+offset_right = 322.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "LIZARD"
+horizontal_alignment = 1
+
+[node name="Maker2" type="Label" parent="CarsBox" unique_id=759546186]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 50.0
+offset_right = 434.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "TERRAZI"
+horizontal_alignment = 1
+
+[node name="Maker3" type="Label" parent="CarsBox" unique_id=900629909]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 50.0
+offset_right = 546.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "AGE SOLO"
+horizontal_alignment = 1
+
+[node name="Team0" type="Label" parent="CarsBox" unique_id=1571364093]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 92.0
+offset_right = 20.0
+offset_bottom = 92.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "DRT"
+
+[node name="Cell00" type="ColorRect" parent="CarsBox" unique_id=482273051]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 84.0
+offset_right = 210.0
+offset_bottom = 130.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars00" type="Label" parent="CarsBox/Cell00" unique_id=851059864]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar00" type="ColorRect" parent="CarsBox/Cell00" unique_id=40794726]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar00Fill" type="ColorRect" parent="CarsBox/Cell00/CarsBar00" unique_id=661850477]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell01" type="ColorRect" parent="CarsBox" unique_id=874183825]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 84.0
+offset_right = 322.0
+offset_bottom = 130.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars01" type="Label" parent="CarsBox/Cell01" unique_id=1117019937]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar01" type="ColorRect" parent="CarsBox/Cell01" unique_id=1712685557]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar01Fill" type="ColorRect" parent="CarsBox/Cell01/CarsBar01" unique_id=967086741]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell02" type="ColorRect" parent="CarsBox" unique_id=1599975953]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 84.0
+offset_right = 434.0
+offset_bottom = 130.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars02" type="Label" parent="CarsBox/Cell02" unique_id=128310889]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar02" type="ColorRect" parent="CarsBox/Cell02" unique_id=1209836826]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar02Fill" type="ColorRect" parent="CarsBox/Cell02/CarsBar02" unique_id=1907496265]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell03" type="ColorRect" parent="CarsBox" unique_id=1335870222]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 84.0
+offset_right = 546.0
+offset_bottom = 130.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars03" type="Label" parent="CarsBox/Cell03" unique_id=70696930]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar03" type="ColorRect" parent="CarsBox/Cell03" unique_id=923464846]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar03Fill" type="ColorRect" parent="CarsBox/Cell03/CarsBar03" unique_id=778858430]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Team1" type="Label" parent="CarsBox" unique_id=1041926486]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 148.0
+offset_right = 20.0
+offset_bottom = 148.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "MMM"
+
+[node name="Cell10" type="ColorRect" parent="CarsBox" unique_id=795517652]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 140.0
+offset_right = 210.0
+offset_bottom = 186.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars10" type="Label" parent="CarsBox/Cell10" unique_id=284776289]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar10" type="ColorRect" parent="CarsBox/Cell10" unique_id=232748832]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar10Fill" type="ColorRect" parent="CarsBox/Cell10/CarsBar10" unique_id=1929393849]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell11" type="ColorRect" parent="CarsBox" unique_id=1089005998]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 140.0
+offset_right = 322.0
+offset_bottom = 186.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars11" type="Label" parent="CarsBox/Cell11" unique_id=1042330509]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar11" type="ColorRect" parent="CarsBox/Cell11" unique_id=555141654]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar11Fill" type="ColorRect" parent="CarsBox/Cell11/CarsBar11" unique_id=1294178910]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell12" type="ColorRect" parent="CarsBox" unique_id=424669447]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 140.0
+offset_right = 434.0
+offset_bottom = 186.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars12" type="Label" parent="CarsBox/Cell12" unique_id=1596967950]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar12" type="ColorRect" parent="CarsBox/Cell12" unique_id=1281111207]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar12Fill" type="ColorRect" parent="CarsBox/Cell12/CarsBar12" unique_id=1608127245]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell13" type="ColorRect" parent="CarsBox" unique_id=1175887169]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 140.0
+offset_right = 546.0
+offset_bottom = 186.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars13" type="Label" parent="CarsBox/Cell13" unique_id=1278973665]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar13" type="ColorRect" parent="CarsBox/Cell13" unique_id=660731133]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar13Fill" type="ColorRect" parent="CarsBox/Cell13/CarsBar13" unique_id=207912457]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Team2" type="Label" parent="CarsBox" unique_id=1863000662]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 204.0
+offset_right = 20.0
+offset_bottom = 204.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "PRC"
+
+[node name="Cell20" type="ColorRect" parent="CarsBox" unique_id=386934134]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 196.0
+offset_right = 210.0
+offset_bottom = 242.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars20" type="Label" parent="CarsBox/Cell20" unique_id=1683604788]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar20" type="ColorRect" parent="CarsBox/Cell20" unique_id=1028465845]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar20Fill" type="ColorRect" parent="CarsBox/Cell20/CarsBar20" unique_id=986022964]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell21" type="ColorRect" parent="CarsBox" unique_id=1129237406]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 196.0
+offset_right = 322.0
+offset_bottom = 242.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars21" type="Label" parent="CarsBox/Cell21" unique_id=1005951230]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar21" type="ColorRect" parent="CarsBox/Cell21" unique_id=1938724807]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar21Fill" type="ColorRect" parent="CarsBox/Cell21/CarsBar21" unique_id=2122524003]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell22" type="ColorRect" parent="CarsBox" unique_id=183441062]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 196.0
+offset_right = 434.0
+offset_bottom = 242.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars22" type="Label" parent="CarsBox/Cell22" unique_id=875735352]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar22" type="ColorRect" parent="CarsBox/Cell22" unique_id=1511909065]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar22Fill" type="ColorRect" parent="CarsBox/Cell22/CarsBar22" unique_id=1294001754]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell23" type="ColorRect" parent="CarsBox" unique_id=1419886474]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 196.0
+offset_right = 546.0
+offset_bottom = 242.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars23" type="Label" parent="CarsBox/Cell23" unique_id=246211081]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar23" type="ColorRect" parent="CarsBox/Cell23" unique_id=643743784]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar23Fill" type="ColorRect" parent="CarsBox/Cell23/CarsBar23" unique_id=1116503206]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Team3" type="Label" parent="CarsBox" unique_id=139805131]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 260.0
+offset_right = 20.0
+offset_bottom = 260.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "RTS"
+
+[node name="Cell30" type="ColorRect" parent="CarsBox" unique_id=374885076]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 252.0
+offset_right = 210.0
+offset_bottom = 298.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars30" type="Label" parent="CarsBox/Cell30" unique_id=702231377]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar30" type="ColorRect" parent="CarsBox/Cell30" unique_id=89861487]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar30Fill" type="ColorRect" parent="CarsBox/Cell30/CarsBar30" unique_id=1384799586]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell31" type="ColorRect" parent="CarsBox" unique_id=1406890352]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 252.0
+offset_right = 322.0
+offset_bottom = 298.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars31" type="Label" parent="CarsBox/Cell31" unique_id=1952947150]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar31" type="ColorRect" parent="CarsBox/Cell31" unique_id=1671580269]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar31Fill" type="ColorRect" parent="CarsBox/Cell31/CarsBar31" unique_id=481383506]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell32" type="ColorRect" parent="CarsBox" unique_id=1045856484]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 252.0
+offset_right = 434.0
+offset_bottom = 298.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars32" type="Label" parent="CarsBox/Cell32" unique_id=1393807902]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar32" type="ColorRect" parent="CarsBox/Cell32" unique_id=1211828140]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar32Fill" type="ColorRect" parent="CarsBox/Cell32/CarsBar32" unique_id=116421134]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Cell33" type="ColorRect" parent="CarsBox" unique_id=1215333287]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 252.0
+offset_right = 546.0
+offset_bottom = 298.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="Cars33" type="Label" parent="CarsBox/Cell33" unique_id=4487144]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_78ekq")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="CarsBar33" type="ColorRect" parent="CarsBox/Cell33" unique_id=1055942568]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.18, 1)
+
+[node name="CarsBar33Fill" type="ColorRect" parent="CarsBox/Cell33/CarsBar33" unique_id=841665023]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Keys" type="Control" parent="." unique_id=121671759]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4_tqjeb")
+
+[node name="Band" type="Control" parent="." unique_id=390550042]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4_tqjeb")
+top = true
+
+[node name="Glow" type="Control" parent="." unique_id=904754458]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5_tj21n")

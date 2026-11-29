@@ -1,0 +1,340 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="R4GE"
+config/description="Recreation of Ridge Racer Type 4 driving physics and camera from the PS1 decompilation."
+config/version="1.0.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/image="res://splash_r4ge.png"
+config/icon="res://icon.svg"
+
+[autoload]
+
+R4Assets="*res://scripts/r4_assets.gd"
+Settings="*res://scripts/settings.gd"
+MenuStick="*res://scripts/menu_stick.gd"
+PerfOverlay="*res://scripts/perf_overlay.gd"
+ShaderWarmup="*res://scripts/shader_warmup.gd"
+
+[debug]
+
+gdscript/warnings/integer_division=0
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/r4_export/plugin.cfg")
+
+[importer_defaults]
+
+texture={
+"compress/mode": 0,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": false
+}
+wavefront_obj={
+"force_disable_mesh_compression": true,
+"generate_tangents": false
+}
+
+[physics]
+
+common/physics_ticks_per_second=30
+common/max_physics_steps_per_frame=4
+common/physics_interpolation=true
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+reflections/reflection_atlas/reflection_count=8
+anti_aliasing/quality/msaa_3d=1
+
+[shader_globals]
+
+r4_tex_course={
+"type": "bool",
+"value": true
+}
+r4_tex_body={
+"type": "bool",
+"value": true
+}
+r4_tex_lights={
+"type": "bool",
+"value": true
+}
+r4_tex_rect={
+"type": "bool",
+"value": true
+}
+r4_cube0={
+"type": "sampler2D",
+"value": ""
+}
+r4_cube1={
+"type": "sampler2D",
+"value": ""
+}
+r4_cube2={
+"type": "sampler2D",
+"value": ""
+}
+r4_cube3={
+"type": "sampler2D",
+"value": ""
+}
+r4_cube4={
+"type": "sampler2D",
+"value": ""
+}
+r4_cube5={
+"type": "sampler2D",
+"value": ""
+}
+r4_env={
+"type": "float",
+"value": 0.0
+}
+r4_cue_scale={
+"type": "float",
+"value": 1.0
+}
+r4_sky_fade={
+"type": "float",
+"value": 0.0
+}
+r4_matid={
+"type": "bool",
+"value": false
+}
+r4_mat_shift={
+"type": "sampler2D",
+"value": ""
+}
+r4_cube_centre={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+r4_lamp4={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp5={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp6={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp7={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp8={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp9={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp10={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp11={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp4_dir={
+"type": "vec3",
+"value": Vector3(0, 0, -1)
+}
+r4_lamp4_col={
+"type": "vec3",
+"value": Vector3(1, 1, 0.667)
+}
+r4_lamp5_dir={
+"type": "vec3",
+"value": Vector3(0, 0, -1)
+}
+r4_lamp5_col={
+"type": "vec3",
+"value": Vector3(1, 1, 0.667)
+}
+r4_spot0={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_spot0_dir={
+"type": "vec4",
+"value": Vector4(0, -1, 0, 0.5)
+}
+r4_spot1={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_spot1_dir={
+"type": "vec4",
+"value": Vector4(0, -1, 0, 0.5)
+}
+r4_tex_uv_course={
+"type": "vec2",
+"value": Vector2(1, 0.5)
+}
+r4_tex_uv_lights={
+"type": "vec2",
+"value": Vector2(1, 0.5)
+}
+r4_tex_uv_body={
+"type": "vec2",
+"value": Vector2(1, 0.5)
+}
+r4_shadow_opacity={
+"type": "float",
+"value": 0.7
+}
+r4_lamp0_col={
+"type": "vec3",
+"value": Vector3(1, 1, 0.667)
+}
+r4_lamp1_col={
+"type": "vec3",
+"value": Vector3(1, 1, 0.667)
+}
+r4_lamp2_col={
+"type": "vec3",
+"value": Vector3(1, 1, 0.667)
+}
+r4_lamp3_col={
+"type": "vec3",
+"value": Vector3(1, 1, 0.667)
+}
+r4_tail0={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_tail1={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_tail2={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_tail3={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_tail4={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_tail5={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp12={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp13={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp14={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp15={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp6_dir={
+"type": "vec3",
+"value": Vector3(0, 0, -1)
+}
+r4_lamp6_col={
+"type": "vec3",
+"value": Vector3(1, 1, 0.667)
+}
+r4_tail6={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp7_dir={
+"type": "vec3",
+"value": Vector3(0, 0, -1)
+}
+r4_lamp7_col={
+"type": "vec3",
+"value": Vector3(1, 1, 0.667)
+}
+r4_tail7={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_fog_scale={
+"type": "float",
+"value": 1.0
+}
+r4_lamp0={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp0_dir={
+"type": "vec3",
+"value": Vector3(0, 0, -1)
+}
+r4_lamp1={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp1_dir={
+"type": "vec3",
+"value": Vector3(0, 0, -1)
+}
+r4_lamp2={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp2_dir={
+"type": "vec3",
+"value": Vector3(0, 0, -1)
+}
+r4_lamp3={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+r4_lamp3_dir={
+"type": "vec3",
+"value": Vector3(0, 0, -1)
+}
+r4_cube_nearest={
+"type": "bool",
+"value": true
+}
+r4_far={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}

@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_box.gd" id="1_k13s7"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="2_xkg74"]
+
+[node name="PauseBox" type="Control" unique_id=1553518060]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_k13s7")
+
+[node name="Box" type="Control" parent="." unique_id=419148707]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 496.0
+offset_top = 258.0
+offset_right = 784.0
+offset_bottom = 402.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="." unique_id=1503891254]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 273.0
+offset_right = 592.0
+offset_bottom = 273.0
+theme_override_fonts/font = ExtResource("2_xkg74")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(1, 0.78, 0.18, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 6
+text = "PAUSE"
+
+[node name="Item0" type="Label" parent="." unique_id=337436062]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 592.0
+offset_top = 315.0
+offset_right = 592.0
+offset_bottom = 315.0
+theme_override_fonts/font = ExtResource("2_xkg74")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 6
+
+[node name="Item1" type="Label" parent="." unique_id=2061661998]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 592.0
+offset_top = 345.0
+offset_right = 592.0
+offset_bottom = 345.0
+theme_override_fonts/font = ExtResource("2_xkg74")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 6
+
+[node name="Item2" type="Label" parent="." unique_id=147538133]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 592.0
+offset_top = 375.0
+offset_right = 592.0
+offset_bottom = 375.0
+theme_override_fonts/font = ExtResource("2_xkg74")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 6
+
+[node name="Item3" type="Label" parent="." unique_id=1832841372]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 592.0
+offset_top = 405.0
+offset_right = 592.0
+offset_bottom = 405.0
+theme_override_fonts/font = ExtResource("2_xkg74")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 6
+
+[node name="Cursor" type="Control" parent="." unique_id=1773120855]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 568.0
+offset_top = 318.0
+offset_right = 568.0
+offset_bottom = 318.0
+mouse_filter = 2
+
+[node name="Arrow" type="Polygon2D" parent="Cursor" unique_id=242554942]
+color = Color(1, 0.78, 0.18, 1)
+polygon = PackedVector2Array(3, 3, 21, 12, 3, 21)

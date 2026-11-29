@@ -1,0 +1,489 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://data/menu/menu_theme.tres" id="1_pmo5d"]
+[ext_resource type="Script" path="res://scripts/net_menu.gd" id="2_2a8kj"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="3_w1lok"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-SemiBold.ttf" id="9_semib"]
+[ext_resource type="PackedScene" path="res://scenes/time_attack_menu.tscn" id="4_r4of5"]
+[ext_resource type="Script" path="res://scripts/time_attack_menu.gd" id="5_67jgl"]
+[ext_resource type="Script" path="res://scripts/keys_bar.gd" id="6_ujkd3"]
+[ext_resource type="Script" path="res://scripts/glow_layer.gd" id="7_3l8c8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g7ane"]
+content_margin_left = 21.0
+bg_color = Color(0.2901961, 0.2901961, 0.2901961, 0.78431374)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvpip"]
+content_margin_left = 21.0
+bg_color = Color(0.2901961, 0.2901961, 0.2901961, 0.78431374)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i60lr"]
+content_margin_left = 21.0
+bg_color = Color(0.2901961, 0.2901961, 0.2901961, 0.78431374)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xuxp"]
+content_margin_left = 21.0
+bg_color = Color(0.2901961, 0.2901961, 0.2901961, 0.78431374)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uq24o"]
+content_margin_left = 21.0
+bg_color = Color(0.2901961, 0.2901961, 0.2901961, 0.78431374)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="NetMenu" type="Control" unique_id=880261077]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_pmo5d")
+script = ExtResource("2_2a8kj")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1220793543]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Control" parent="." unique_id=1383991242]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Main" unique_id=1137918131]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 24.0
+offset_right = 656.0
+offset_bottom = 85.6
+theme_override_fonts/font = ExtResource("3_w1lok")
+theme_override_font_sizes/font_size = 44
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "LINK BATTLE"
+
+[node name="Subtitle" type="Label" parent="Main" unique_id=1420526681]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 58.0
+offset_top = 80.0
+offset_right = 958.0
+offset_bottom = 110.8
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "2 PLAYERS  ·  LOCAL NETWORK / INTERNET"
+
+[node name="Box" type="Panel" parent="Main" unique_id=640642417]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 140.0
+offset_top = 130.0
+offset_right = 1140.0
+offset_bottom = 430.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g7ane")
+
+[node name="Info" type="Panel" parent="Main" unique_id=1196271940]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 140.0
+offset_top = 450.0
+offset_right = 1140.0
+offset_bottom = 650.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpip")
+
+[node name="LobbyMap" type="Panel" parent="Main" unique_id=354119047]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 696.0
+offset_top = 130.0
+offset_right = 1224.0
+offset_bottom = 420.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_i60lr")
+
+[node name="Card0" type="Panel" parent="Main" unique_id=354997511]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 440.0
+offset_right = 630.0
+offset_bottom = 654.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0xuxp")
+
+[node name="Role0" type="Label" parent="Main/Card0" unique_id=1264990998]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 28.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Waiting0" type="Label" parent="Main/Card0" unique_id=1102302046]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 54.0
+offset_right = 28.0
+offset_bottom = 54.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Lan0" type="Label" parent="Main/Card0" unique_id=2045710666]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 106.0
+offset_right = 546.0
+offset_bottom = 129.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Internet0" type="Label" parent="Main/Card0" unique_id=1240214649]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 132.0
+offset_right = 546.0
+offset_bottom = 155.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Port0" type="Label" parent="Main/Card0" unique_id=455605487]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 160.0
+offset_right = 28.0
+offset_bottom = 160.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Name0" type="Label" parent="Main/Card0" unique_id=1286032759]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 50.0
+offset_right = 546.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Car0" type="Label" parent="Main/Card0" unique_id=1481679823]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 104.0
+offset_right = 546.0
+offset_bottom = 127.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="CarInfo0" type="Label" parent="Main/Card0" unique_id=2025750959]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 136.0
+offset_right = 546.0
+offset_bottom = 159.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="State0" type="Label" parent="Main/Card0" unique_id=1771779779]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 170.0
+offset_right = 28.0
+offset_bottom = 170.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Right0" type="Label" parent="Main/Card0" unique_id=1806096341]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 174.0
+offset_right = 546.0
+offset_bottom = 197.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+horizontal_alignment = 2
+
+[node name="Card1" type="Panel" parent="Main" unique_id=36984453]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 650.0
+offset_top = 440.0
+offset_right = 1224.0
+offset_bottom = 654.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uq24o")
+
+[node name="Role1" type="Label" parent="Main/Card1" unique_id=261473903]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 28.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Waiting1" type="Label" parent="Main/Card1" unique_id=2027914762]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 54.0
+offset_right = 28.0
+offset_bottom = 54.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(2.2, 0.28599998, 0.154, 1)
+
+[node name="Lan1" type="Label" parent="Main/Card1" unique_id=1910211857]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 106.0
+offset_right = 546.0
+offset_bottom = 129.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Internet1" type="Label" parent="Main/Card1" unique_id=1734437145]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 132.0
+offset_right = 546.0
+offset_bottom = 155.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Port1" type="Label" parent="Main/Card1" unique_id=1374196900]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 160.0
+offset_right = 28.0
+offset_bottom = 160.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Name1" type="Label" parent="Main/Card1" unique_id=501542812]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 50.0
+offset_right = 546.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Car1" type="Label" parent="Main/Card1" unique_id=367569879]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 104.0
+offset_right = 546.0
+offset_bottom = 127.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="CarInfo1" type="Label" parent="Main/Card1" unique_id=2089106545]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 136.0
+offset_right = 546.0
+offset_bottom = 159.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="State1" type="Label" parent="Main/Card1" unique_id=1548815175]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 170.0
+offset_right = 28.0
+offset_bottom = 170.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="Right1" type="Label" parent="Main/Card1" unique_id=651521523]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 174.0
+offset_right = 546.0
+offset_bottom = 197.0
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+horizontal_alignment = 2
+
+[node name="LobbyBox" type="Control" parent="Main" unique_id=1139065047]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 56.0
+offset_top = 130.0
+offset_right = 656.0
+offset_bottom = 420.0
+mouse_filter = 2
+
+[node name="Row0" type="Label" parent="Main" unique_id=1368528789]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 154.0
+offset_right = 1104.0
+offset_bottom = 193.2
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Row1" type="Label" parent="Main" unique_id=1234210557]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 198.0
+offset_right = 1104.0
+offset_bottom = 237.2
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Row2" type="Label" parent="Main" unique_id=1873589648]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 242.0
+offset_right = 1104.0
+offset_bottom = 281.2
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Row3" type="Label" parent="Main" unique_id=1008767418]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 286.0
+offset_right = 1104.0
+offset_bottom = 325.2
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Row4" type="Label" parent="Main" unique_id=1395023168]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 330.0
+offset_right = 1104.0
+offset_bottom = 369.2
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Row5" type="Label" parent="Main" unique_id=69625912]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 374.0
+offset_right = 1104.0
+offset_bottom = 413.2
+theme_override_fonts/font = ExtResource("9_semib")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="InfoText" type="Label" parent="Main" unique_id=874430531]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(940, 0)
+layout_mode = 0
+offset_left = 170.0
+offset_top = 470.0
+offset_right = 1110.0
+offset_bottom = 640.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 3
+
+[node name="Address" type="LineEdit" parent="Main" unique_id=394356295]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 176.0
+offset_top = 210.0
+offset_right = 1104.0
+offset_bottom = 262.0
+theme_override_font_sizes/font_size = 28
+placeholder_text = "192.168.1.10   ·   example.org:24540   ·   [2a01:db8::1]"
+
+[node name="CarChoice" type="Control" parent="." unique_id=487802380 instance=ExtResource("4_r4of5")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_pmo5d")
+script = ExtResource("5_67jgl")
+
+[node name="Keys" type="Control" parent="." unique_id=1952295693]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("6_ujkd3")
+
+[node name="Glow" type="Control" parent="." unique_id=254704229]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("7_3l8c8")

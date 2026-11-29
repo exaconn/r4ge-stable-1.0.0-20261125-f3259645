@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/truck_scene.gd" id="1_gt6jg"]
+
+[sub_resource type="Environment" id="Environment_1awqq"]
+background_mode = 1
+
+[node name="TruckScene" type="Control" unique_id=1298570074]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_gt6jg")
+
+[node name="Black" type="ColorRect" parent="." unique_id=1171761135]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Viewport" type="SubViewport" parent="." unique_id=162562084]
+unique_name_in_owner = true
+own_world_3d = true
+msaa_3d = 2
+size = Vector2i(1280, 720)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Viewport" unique_id=228809525]
+environment = SubResource("Environment_1awqq")
+
+[node name="Camera" type="Camera3D" parent="Viewport" unique_id=142120410]
+unique_name_in_owner = true
+far = 2000.0
+
+[node name="View" type="TextureRect" parent="." unique_id=1638483770]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Captions" type="Control" parent="." unique_id=1247016130]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

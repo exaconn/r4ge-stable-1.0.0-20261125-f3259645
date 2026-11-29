@@ -1,0 +1,5 @@
+.godot/
+*.tmp
+tests/logs/
+override.cfg
+build_id.txt

@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gp_rules_scene.gd" id="1_xtg2b"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue_box.tscn" id="2_fdbgt"]
+[ext_resource type="Script" path="res://scripts/glow_layer.gd" id="4_3c43w"]
+
+[sub_resource type="Environment" id="Environment_bhtqi"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.45, 0.45, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_mfe28"]
+blend_mode = 1
+
+[node name="GpRulesScene" type="Control" unique_id=192574811]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_xtg2b")
+
+[node name="Black" type="ColorRect" parent="." unique_id=1582251117]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Viewport" type="SubViewport" parent="." unique_id=337430391]
+unique_name_in_owner = true
+own_world_3d = true
+msaa_3d = 2
+size = Vector2i(1280, 720)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Viewport" unique_id=999378927]
+environment = SubResource("Environment_bhtqi")
+
+[node name="Sun" type="DirectionalLight3D" parent="Viewport" unique_id=976455857]
+transform = Transform3D(0.8660254, 0.28678823, -0.40957603, 0, 0.81915206, 0.57357645, 0.5, -0.49673176, 0.7094065, 0, 0, 0)
+light_energy = 0.9
+
+[node name="Camera" type="Camera3D" parent="Viewport" unique_id=452238144]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+projection = 2
+far = 200.0
+
+[node name="World" type="Node3D" parent="Viewport" unique_id=1242803232]
+unique_name_in_owner = true
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
+
+[node name="View" type="TextureRect" parent="." unique_id=1696794502]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Flag" type="Control" parent="." unique_id=130532059]
+unique_name_in_owner = true
+texture_filter = 4
+texture_repeat = 2
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Overlay" type="Control" parent="." unique_id=87190574]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_mfe28")
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dialogue" parent="." unique_id=882967123 instance=ExtResource("2_fdbgt")]
+unique_name_in_owner = true
+fill = Color(0, 0, 0, 0.86)
+
+[node name="Glow" type="Control" parent="." unique_id=1971975967]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4_3c43w")
+
+[node name="Narration" type="AudioStreamPlayer" parent="." unique_id=1919044861]
+unique_name_in_owner = true
+volume_db = -4.0
+bus = &"Music"

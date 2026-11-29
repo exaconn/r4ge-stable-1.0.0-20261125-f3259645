@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cheat_tab.gd" id="1_cheat"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="2_font"]
+
+[node name="CheatTab" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_cheat")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(2.2, 0.28599998, 0.154, 1)
+text = "Cheats"
+
+[node name="Locked" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Note" type="Label" parent="Locked"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2
+text = "This tab is locked: enter the password."
+
+[node name="Row" type="HBoxContainer" parent="Locked"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Locked/Row"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Password"
+
+[node name="Password" type="LineEdit" parent="Locked/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+secret = true
+
+[node name="Enter" type="Button" parent="Locked/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enter"
+
+[node name="Wrong" type="Label" parent="Locked"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.35, 1)
+
+[node name="Body" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UnlockCars" type="Button" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Unlock All Cars"
+
+[node name="Confirm" type="HBoxContainer" parent="Body"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Question" type="Label" parent="Body/Confirm"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "Unlock every car? It cannot be undone."
+
+[node name="Yes" type="Button" parent="Body/Confirm"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Yes"
+
+[node name="No" type="Button" parent="Body/Confirm"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No"
+
+[node name="Done" type="Label" parent="Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+autowrap_mode = 2

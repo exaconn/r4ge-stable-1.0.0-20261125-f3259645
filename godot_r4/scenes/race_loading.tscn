@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/race_loading.gd" id="1_0gact"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="2_x476u"]
+[ext_resource type="Script" path="res://scripts/keys_bar.gd" id="3_3yb63"]
+
+[sub_resource type="FontVariation" id="FontVariation_0vif1"]
+base_font = ExtResource("2_x476u")
+opentype_features = {
+1801810542: 0
+}
+spacing_glyph = 1
+
+[sub_resource type="FontVariation" id="FontVariation_12lni"]
+base_font = ExtResource("2_x476u")
+opentype_features = {
+1801810542: 0
+}
+spacing_glyph = 3
+
+[sub_resource type="FontVariation" id="FontVariation_63u8b"]
+base_font = ExtResource("2_x476u")
+opentype_features = {
+1801810542: 0
+}
+spacing_glyph = 6
+
+[sub_resource type="FontVariation" id="FontVariation_jk0qb"]
+base_font = ExtResource("2_x476u")
+opentype_features = {
+1801810542: 0
+}
+spacing_glyph = 5
+
+[node name="RaceLoading" type="Control" unique_id=1814339052]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_0gact")
+
+[node name="Black" type="ColorRect" parent="." unique_id=275431724]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Page" type="Control" parent="." unique_id=1876340847]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="GrandPrix" type="Control" parent="Page" unique_id=1498586348]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Date" type="Label" parent="Page/GrandPrix" unique_id=1033642886]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 56.0
+offset_right = 1280.0
+offset_bottom = 104.0
+theme_override_fonts/font = SubResource("FontVariation_0vif1")
+theme_override_font_sizes/font_size = 40
+text = "Saturday, 01 May 1999"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Page/GrandPrix" unique_id=1704083539]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 112.0
+offset_right = 1280.0
+offset_bottom = 160.0
+theme_override_fonts/font = SubResource("FontVariation_12lni")
+theme_override_font_sizes/font_size = 40
+text = "11:30 AM"
+horizontal_alignment = 1
+
+[node name="Line" type="ColorRect" parent="Page/GrandPrix" unique_id=1705695064]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 178.0
+offset_right = 870.0
+offset_bottom = 181.0
+mouse_filter = 2
+color = Color(0.75, 0.75, 0.75, 1)
+
+[node name="Heat" type="Label" parent="Page/GrandPrix" unique_id=1022621379]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 196.0
+offset_right = 1280.0
+offset_bottom = 240.0
+theme_override_fonts/font = SubResource("FontVariation_0vif1")
+theme_override_font_sizes/font_size = 36
+text = "Heat 1 : Race 1"
+horizontal_alignment = 1
+
+[node name="Attempt" type="Label" parent="Page/GrandPrix" unique_id=300651300]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 254.0
+offset_right = 1280.0
+offset_bottom = 286.0
+theme_override_fonts/font = ExtResource("2_x476u")
+theme_override_font_sizes/font_size = 26
+text = "1st Attempt"
+horizontal_alignment = 1
+
+[node name="Mode" type="Label" parent="Page" unique_id=476899948]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_top = 184.0
+offset_right = 1280.0
+offset_bottom = 228.0
+theme_override_fonts/font = SubResource("FontVariation_0vif1")
+theme_override_font_sizes/font_size = 36
+text = "* Time Attack"
+horizontal_alignment = 1
+
+[node name="Chevron" type="TextureRect" parent="Page" unique_id=506899276]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 598.0
+offset_top = 320.0
+offset_right = 682.0
+offset_bottom = 369.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="In" type="Label" parent="Page" unique_id=858304574]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 424.0
+offset_right = 1280.0
+offset_bottom = 458.0
+theme_override_fonts/font = SubResource("FontVariation_63u8b")
+theme_override_font_sizes/font_size = 28
+text = "IN"
+horizontal_alignment = 1
+
+[node name="Course" type="Label" parent="Page" unique_id=974508039]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 470.0
+offset_right = 1280.0
+offset_bottom = 511.0
+theme_override_fonts/font = SubResource("FontVariation_jk0qb")
+theme_override_font_sizes/font_size = 34
+text = "'COURSE'"
+horizontal_alignment = 1
+
+[node name="Music" type="Label" parent="Page" unique_id=1970367957]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 562.0
+offset_right = 1280.0
+offset_bottom = 596.0
+theme_override_fonts/font = SubResource("FontVariation_12lni")
+theme_override_font_sizes/font_size = 28
+text = "RANDOM PLAY"
+horizontal_alignment = 1
+
+[node name="Keys" type="Control" parent="." unique_id=237963452]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3_3yb63")

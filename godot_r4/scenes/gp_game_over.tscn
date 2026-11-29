@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gp_game_over.gd" id="1_ggt5p"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="3_ehxag"]
+
+[node name="GpGameOver" type="Control" unique_id=743053936]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_ggt5p")
+
+[node name="Black" type="ColorRect" parent="." unique_id=562231520]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Coins" type="Control" parent="." unique_id=1516652310]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 856.0
+offset_top = 252.0
+offset_right = 1208.0
+offset_bottom = 432.0
+mouse_filter = 2
+
+[node name="Text" type="Control" parent="." unique_id=2043154566]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="GameOver" type="Label" parent="Text" unique_id=1452012228]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 142.0
+offset_right = 96.0
+offset_bottom = 142.0
+theme_override_fonts/font = ExtResource("3_ehxag")
+theme_override_font_sizes/font_size = 72
+text = "Game Over"
+
+[node name="Sorry" type="Label" parent="Text" unique_id=532366795]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 244.0
+offset_right = 96.0
+offset_bottom = 244.0
+theme_override_fonts/font = ExtResource("3_ehxag")
+theme_override_font_sizes/font_size = 34
+text = "Sorry...  This is the end of this Game."
+
+[node name="Letter" type="Control" parent="Text" unique_id=890960239]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Line0" type="Label" parent="Text/Letter" unique_id=1914904088]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 314.0
+offset_right = 96.0
+offset_bottom = 314.0
+theme_override_fonts/font = ExtResource("3_ehxag")
+theme_override_font_sizes/font_size = 22
+text = "Although you completed this race, you failed to earn a qualifying position."
+
+[node name="Line1" type="Label" parent="Text/Letter" unique_id=2110506673]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 348.0
+offset_right = 96.0
+offset_bottom = 348.0
+theme_override_fonts/font = ExtResource("3_ehxag")
+theme_override_font_sizes/font_size = 22
+text = "Accordingly, you are disqualified from advancing to the next race of this grand prix."
+
+[node name="Line2" type="Label" parent="Text/Letter" unique_id=1840873262]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 382.0
+offset_right = 96.0
+offset_bottom = 382.0
+theme_override_fonts/font = ExtResource("3_ehxag")
+theme_override_font_sizes/font_size = 22
+text = "Don't let this race result discourage you, do your best next season."
+
+[node name="Line3" type="Label" parent="Text/Letter" unique_id=968931058]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 416.0
+offset_right = 96.0
+offset_bottom = 416.0
+theme_override_fonts/font = ExtResource("3_ehxag")
+theme_override_font_sizes/font_size = 22
+text = "Show us your courage and fighting spirit, just like the greatest racers who came before you."
+
+[node name="Signed" type="Label" parent="Text/Letter" unique_id=1302055424]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 456.0
+offset_right = 96.0
+offset_bottom = 456.0
+theme_override_fonts/font = ExtResource("3_ehxag")
+theme_override_font_sizes/font_size = 22
+text = "Real Racing Roots Organizing Committee"
+
+[node name="Again" type="Label" parent="Text" unique_id=1730099367]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 530.0
+offset_right = 96.0
+offset_bottom = 530.0
+theme_override_fonts/font = ExtResource("3_ehxag")
+theme_override_font_sizes/font_size = 34
+text = "Let's try again."

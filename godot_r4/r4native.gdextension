@@ -1,0 +1,12 @@
+; The native module (tools/build_native.sh, native/src): the car physics and the AI (R4CarCore, R4AiCore, R4Path), which
+; CarPhysics / RivalCar / RivalAI extend: the game needs it. Windows: cross-compiled with MinGW-w64.
+[configuration]
+entry_symbol = "r4native_init"
+compatibility_minimum = "4.4"
+reloadable = false
+
+[libraries]
+linux.debug.x86_64 = "res://bin/libr4native.linux.release.x86_64.so"
+linux.release.x86_64 = "res://bin/libr4native.linux.release.x86_64.so"
+windows.debug.x86_64 = "res://bin/libr4native.windows.release.x86_64.dll"
+windows.release.x86_64 = "res://bin/libr4native.windows.release.x86_64.dll"

@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tests_tab.gd" id="1_gv0te"]
+
+[node name="TestsTab" type="VBoxContainer" unique_id=949725949]
+theme_override_constants/separation = 6
+script = ExtResource("1_gv0te")
+
+[node name="Choices" type="HBoxContainer" parent="." unique_id=630003180]
+layout_mode = 2
+
+[node name="Note" type="Label" parent="Choices" unique_id=1166995894]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "Tests"
+
+[node name="Rules" type="Button" parent="Choices" unique_id=1785097722]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Grand Prix presentation"
+metadata/what = "rules"
+
+[node name="Title" type="Button" parent="Choices" unique_id=637344186]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Title sequence"
+metadata/what = "title"
+
+[node name="Extra" type="HBoxContainer" parent="." unique_id=1648016736]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Truck" type="Button" parent="Extra" unique_id=1477988189]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+text = "New car delivery (truck)"
+metadata/what = "truck"
+
+[node name="Team" type="OptionButton" parent="Extra" unique_id=488769783]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 1
+item_count = 4
+popup/item_0/text = "DRT"
+popup/item_0/id = 0
+popup/item_1/text = "MMM"
+popup/item_1/id = 1
+popup/item_2/text = "PRC"
+popup/item_2/id = 2
+popup/item_3/text = "RTS"
+popup/item_3/id = 3
+
+[node name="Maker" type="OptionButton" parent="Extra" unique_id=481587941]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 1
+item_count = 4
+popup/item_0/text = "Assoluto"
+popup/item_0/id = 0
+popup/item_1/text = "Lizard"
+popup/item_1/id = 1
+popup/item_2/text = "Terrazi"
+popup/item_2/id = 2
+popup/item_3/text = "Age Solo"
+popup/item_3/id = 3
+
+[node name="Heat" type="OptionButton" parent="Extra" unique_id=1166591516]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "After heat 1"
+popup/item_0/id = 0
+popup/item_1/text = "After heat 2"
+popup/item_1/id = 1
+popup/item_2/text = "Before the final"
+popup/item_2/id = 2

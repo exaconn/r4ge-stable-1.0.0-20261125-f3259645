@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/race_result_screen.gd" id="1_gmo8s"]
+[ext_resource type="Script" path="res://scripts/gp_result_board.gd" id="2_7xjn2"]
+[ext_resource type="Script" path="res://scripts/keys_bar.gd" id="3_t0fpf"]
+
+[node name="RaceResultScreen" type="Control" unique_id=62948697]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_gmo8s")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1233295561]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Board" type="Control" parent="." unique_id=1155382885]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_7xjn2")
+
+[node name="Keys" type="Control" parent="." unique_id=640554712]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3_t0fpf")

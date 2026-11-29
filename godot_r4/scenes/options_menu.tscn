@@ -1,0 +1,1219 @@
+[gd_scene format=3 uid="uid://nywoek2bi2tm"]
+
+[ext_resource type="Theme" uid="uid://ccl70v5f3jusa" path="res://data/menu/options_theme.tres" id="1_3xsyx"]
+[ext_resource type="Script" uid="uid://yfsph4h44in8" path="res://scripts/options_menu.gd" id="2_dhn0l"]
+[ext_resource type="FontFile" uid="uid://b2lmkg1s208bn" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="3_k61yy"]
+[ext_resource type="Script" uid="uid://dte0l7heb3a8a" path="res://scripts/keys_bar.gd" id="4_7txom"]
+[ext_resource type="Script" uid="uid://b7rbawfckphk1" path="res://scripts/glow_layer.gd" id="5_binsn"]
+[ext_resource type="FontFile" uid="uid://cg17b5w520iw8" path="res://data/fonts/Orbitron.ttf" id="21_orbitron"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2f1bn"]
+content_margin_left = 21.0
+bg_color = Color(0.2901961, 0.2901961, 0.2901961, 0.78431374)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i80p0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_smlwr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cvq0m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wxicr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_is2fr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yqxia"]
+
+[node name="OptionsMenu" type="Control" unique_id=757555918]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_3xsyx")
+script = ExtResource("2_dhn0l")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=441908922]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.95)
+
+[node name="Title" type="Label" parent="." unique_id=1238701395]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 14.0
+offset_right = 56.0
+offset_bottom = 14.0
+theme_override_fonts/font = ExtResource("3_k61yy")
+theme_override_font_sizes/font_size = 40
+text = "OPTIONS"
+
+[node name="Panel" type="MarginContainer" parent="." unique_id=1328675568]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 364.0
+offset_top = 94.0
+offset_right = 1216.0
+offset_bottom = 646.0
+
+[node name="Tabs" type="TabContainer" parent="Panel" unique_id=1738327538]
+unique_name_in_owner = true
+layout_mode = 2
+current_tab = 0
+tabs_visible = false
+
+[node name="Game" type="ScrollContainer" parent="Panel/Tabs" unique_id=1077482513]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
+
+[node name="GamePage" type="VBoxContainer" parent="Panel/Tabs/Game" unique_id=1523223899]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SectionRace" type="Label" parent="Panel/Tabs/Game/GamePage" unique_id=1674059785]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "RACE"
+
+[node name="ViewRow" type="HBoxContainer" parent="Panel/Tabs/Game/GamePage" unique_id=1115223203]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Game/GamePage/ViewRow" unique_id=1613930184]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "View"
+
+[node name="View" type="OptionButton" parent="Panel/Tabs/Game/GamePage/ViewRow" unique_id=480318967]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 5
+popup/item_0/text = "Chase"
+popup/item_0/id = 0
+popup/item_1/text = "Chase 2"
+popup/item_1/id = 1
+popup/item_2/text = "Chase 3"
+popup/item_2/id = 2
+popup/item_3/text = "Hood"
+popup/item_3/id = 4
+popup/item_4/text = "In-car"
+popup/item_4/id = 3
+
+[node name="Mirror" type="CheckBox" parent="Panel/Tabs/Game/GamePage" unique_id=874711105]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rear-view mirror (GP Only)"
+
+[node name="Rumble" type="CheckBox" parent="Panel/Tabs/Game/GamePage" unique_id=7312380]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Vibration"
+
+[node name="SmoothRoll" type="CheckBox" parent="Panel/Tabs/Game/GamePage" unique_id=1500712618]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Smooth chase camera"
+
+[node name="WheelsPath" type="CheckBox" parent="Panel/Tabs/Game/GamePage" unique_id=1514183554]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Smooth front wheels"
+
+[node name="LineHUD" type="HSeparator" parent="Panel/Tabs/Game/GamePage" unique_id=1585226910]
+layout_mode = 2
+
+[node name="SectionHUD" type="Label" parent="Panel/Tabs/Game/GamePage" unique_id=614362405]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "HUD"
+
+[node name="HudStyleRow" type="HBoxContainer" parent="Panel/Tabs/Game/GamePage" unique_id=223713042]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Game/GamePage/HudStyleRow" unique_id=343962456]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "HUD"
+
+[node name="HudStyle" type="OptionButton" parent="Panel/Tabs/Game/GamePage/HudStyleRow" unique_id=141775068]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 3
+popup/item_0/text = "Modern (PRC)"
+popup/item_0/id = 0
+popup/item_1/text = "Classic"
+popup/item_1/id = 1
+popup/item_2/text = "Modern (DRT)"
+popup/item_2/id = 2
+
+[node name="HudBloomRow" type="HBoxContainer" parent="Panel/Tabs/Game/GamePage" unique_id=1991296068]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Game/GamePage/HudBloomRow" unique_id=1148492275]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+text = "HUD bloom"
+
+[node name="HudBloom" type="HSlider" parent="Panel/Tabs/Game/GamePage/HudBloomRow" unique_id=1664509316]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 10.0
+value = 100.0
+
+[node name="Value" type="Label" parent="Panel/Tabs/Game/GamePage/HudBloomRow" unique_id=626654419]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "100 %"
+
+[node name="LineTaillights" type="HSeparator" parent="Panel/Tabs/Game/GamePage" unique_id=330342980]
+layout_mode = 2
+
+[node name="SectionTaillights" type="Label" parent="Panel/Tabs/Game/GamePage" unique_id=1739824544]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "TAIL LIGHTS"
+
+[node name="TailGainRow" type="HBoxContainer" parent="Panel/Tabs/Game/GamePage" unique_id=1981559408]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Game/GamePage/TailGainRow" unique_id=375551305]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+text = "Tail-light trails intensity"
+
+[node name="TailGain" type="HSlider" parent="Panel/Tabs/Game/GamePage/TailGainRow" unique_id=580155686]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 10.0
+value = 100.0
+
+[node name="Value" type="Label" parent="Panel/Tabs/Game/GamePage/TailGainRow" unique_id=1447294295]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "100 %"
+
+[node name="TailLengthRow" type="HBoxContainer" parent="Panel/Tabs/Game/GamePage" unique_id=255013168]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Game/GamePage/TailLengthRow" unique_id=1976173396]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Tail-light trails length"
+
+[node name="TailLength" type="OptionButton" parent="Panel/Tabs/Game/GamePage/TailLengthRow" unique_id=911095243]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 4
+popup/item_0/text = "3 frames"
+popup/item_0/id = 3
+popup/item_1/text = "4 frames"
+popup/item_1/id = 4
+popup/item_2/text = "5 frames"
+popup/item_2/id = 5
+popup/item_3/text = "6 frames"
+popup/item_3/id = 6
+
+[node name="LinePlayers" type="HSeparator" parent="Panel/Tabs/Game/GamePage" unique_id=1030329994]
+layout_mode = 2
+
+[node name="SectionPlayers" type="Label" parent="Panel/Tabs/Game/GamePage" unique_id=1129969196]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "PLAYERS"
+
+[node name="Names" type="GridContainer" parent="Panel/Tabs/Game/GamePage" unique_id=1846301170]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="Name1" type="Button" parent="Panel/Tabs/Game/GamePage/Names" unique_id=2110466897]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name2" type="Button" parent="Panel/Tabs/Game/GamePage/Names" unique_id=794341431]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name3" type="Button" parent="Panel/Tabs/Game/GamePage/Names" unique_id=1846301173]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name4" type="Button" parent="Panel/Tabs/Game/GamePage/Names" unique_id=1846301174]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Video" type="ScrollContainer" parent="Panel/Tabs" unique_id=450785725]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="VideoPage" type="VBoxContainer" parent="Panel/Tabs/Video" unique_id=1792107098]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SectionDisplay" type="Label" parent="Panel/Tabs/Video/VideoPage" unique_id=1611047807]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "DISPLAY"
+
+[node name="ResolutionRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1127273234]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/ResolutionRow" unique_id=1988227477]
+custom_minimum_size = Vector2(218, 0)
+layout_mode = 2
+text = "Resolution"
+
+[node name="Resolution" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/ResolutionRow" unique_id=769146896]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+selected = 0
+item_count = 6
+popup/item_0/text = "1280 × 720"
+popup/item_0/id = 12800720
+popup/item_1/text = "1600 × 900"
+popup/item_1/id = 16000900
+popup/item_2/text = "1920 × 1080"
+popup/item_2/id = 19201080
+popup/item_3/text = "2400 × 1350"
+popup/item_3/id = 24001350
+popup/item_4/text = "2560 × 1440"
+popup/item_4/id = 25601440
+popup/item_5/text = "3840 × 2160"
+popup/item_5/id = 38402160
+
+[node name="Fullscreen" type="CheckBox" parent="Panel/Tabs/Video/VideoPage/ResolutionRow" unique_id=546734979]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Fullscreen"
+autowrap_trim_flags = 0
+
+[node name="VSyncLabel" type="Label" parent="Panel/Tabs/Video/VideoPage/ResolutionRow" unique_id=1528160743]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "VSync"
+horizontal_alignment = 2
+
+[node name="VSync" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/ResolutionRow" unique_id=1528160741]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Off (Recommended)"
+popup/item_0/id = 0
+popup/item_1/text = "On"
+popup/item_1/id = 1
+popup/item_2/text = "Adaptive"
+popup/item_2/id = 3
+
+[node name="LineFramerate" type="HSeparator" parent="Panel/Tabs/Video/VideoPage" unique_id=1918337878]
+layout_mode = 2
+
+[node name="SectionFramerate" type="Label" parent="Panel/Tabs/Video/VideoPage" unique_id=2106768969]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "FRAME RATE"
+
+[node name="FpsLimitRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1688798763]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/FpsLimitRow" unique_id=1729198760]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+text = "FPS limit"
+
+[node name="FpsLimit" type="HSlider" parent="Panel/Tabs/Video/VideoPage/FpsLimitRow" unique_id=573120447]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 480.0
+step = 30.0
+value = 480.0
+
+[node name="Value" type="Label" parent="Panel/Tabs/Video/VideoPage/FpsLimitRow" unique_id=573120454]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "480 fps"
+
+[node name="MenuFpsLimitRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=231927137]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/MenuFpsLimitRow" unique_id=672536050]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+text = "FPS limit in menu"
+
+[node name="MenuFpsLimit" type="HSlider" parent="Panel/Tabs/Video/VideoPage/MenuFpsLimitRow" unique_id=1762629666]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 480.0
+step = 30.0
+value = 240.0
+
+[node name="Value" type="Label" parent="Panel/Tabs/Video/VideoPage/MenuFpsLimitRow" unique_id=1762629673]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "240 fps"
+
+[node name="ShowFps" type="CheckBox" parent="Panel/Tabs/Video/VideoPage" unique_id=423406675]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show FPS"
+
+[node name="LineRendering" type="HSeparator" parent="Panel/Tabs/Video/VideoPage" unique_id=1082931553]
+layout_mode = 2
+
+[node name="SectionRendering" type="Label" parent="Panel/Tabs/Video/VideoPage" unique_id=1142045085]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "RENDERING"
+
+[node name="BloomModeRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1709256294]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/BloomModeRow" unique_id=847631399]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "HUD bloom"
+
+[node name="BloomMode" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/BloomModeRow" unique_id=1501848217]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 2
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "High"
+popup/item_1/id = 1
+
+[node name="MsaaRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1803819084]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/MsaaRow" unique_id=692775379]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Antialiasing"
+
+[node name="Msaa" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/MsaaRow" unique_id=1752862911]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 5
+popup/item_0/text = "Off"
+popup/item_0/id = 0
+popup/item_1/text = "MSAA 2x"
+popup/item_1/id = 1
+popup/item_2/text = "MSAA 4x"
+popup/item_2/id = 2
+popup/item_3/text = "FXAA"
+popup/item_3/id = 4
+popup/item_4/text = "FXAA + MSAA 2x"
+popup/item_4/id = 5
+
+[node name="WheelDetailRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1803819091]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/WheelDetailRow" unique_id=692775386]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Wheels detail"
+
+[node name="WheelDetail" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/WheelDetailRow" unique_id=1752862918]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 3
+popup/item_0/text = "High"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "Low"
+popup/item_2/id = 2
+
+[node name="CarLodRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1840271553]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/CarLodRow" unique_id=1840271554]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Car detail distance"
+
+[node name="CarLod" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/CarLodRow" unique_id=1840271555]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 2
+item_count = 3
+popup/item_0/text = "Low (75m/150m/300m)"
+popup/item_0/id = 75
+popup/item_1/text = "Normal (100m/200m/400m)"
+popup/item_1/id = 100
+popup/item_2/text = "High (125m/250m/500m)"
+popup/item_2/id = 150
+
+[node name="CarShadowsRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1840271570]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/CarShadowsRow" unique_id=1840271571]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Car shadows"
+
+[node name="CarShadows" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/CarShadowsRow" unique_id=1840271572]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 3
+popup/item_0/text = "Flat"
+popup/item_0/id = 0
+popup/item_1/text = "Soft"
+popup/item_1/id = 1
+popup/item_2/text = "Projected"
+popup/item_2/id = 2
+
+[node name="ProjectedShadowsRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1840271573]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/ProjectedShadowsRow" unique_id=1840271574]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+text = "Projected shadows (max)"
+
+[node name="ProjectedMax" type="HSlider" parent="Panel/Tabs/Video/VideoPage/ProjectedShadowsRow" unique_id=1840271575]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 1.0
+max_value = 8.0
+value = 8.0
+
+[node name="Value" type="Label" parent="Panel/Tabs/Video/VideoPage/ProjectedShadowsRow" unique_id=1840271577]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "8 cars"
+
+[node name="ShadowResRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1840271576]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/ShadowResRow" unique_id=511760520]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Shadow resolution"
+
+[node name="ShadowRes" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/ShadowResRow" unique_id=1840271578]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 3
+popup/item_0/text = "128 x 128"
+popup/item_0/id = 128
+popup/item_1/text = "256 x 256"
+popup/item_1/id = 256
+popup/item_2/text = "512 x 512"
+popup/item_2/id = 512
+
+[node name="ShadowResRivalsRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1840271579]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/ShadowResRivalsRow" unique_id=1840271580]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Shadow resolution (rivals)"
+
+[node name="ShadowResRivals" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/ShadowResRivalsRow" unique_id=1840271581]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 3
+popup/item_0/text = "128 x 128"
+popup/item_0/id = 128
+popup/item_1/text = "256 x 256"
+popup/item_1/id = 256
+popup/item_2/text = "512 x 512"
+popup/item_2/id = 512
+
+[node name="CarReflRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1950100100]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/CarReflRow" unique_id=1950100101]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+text = "Car reflections"
+
+[node name="CarRefl" type="HSlider" parent="Panel/Tabs/Video/VideoPage/CarReflRow" unique_id=1950100102]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 8.0
+value = 4.0
+
+[node name="Value" type="Label" parent="Panel/Tabs/Video/VideoPage/CarReflRow" unique_id=1950100103]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "4 cars"
+
+[node name="ReflRateRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1873484695]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/ReflRateRow" unique_id=661534207]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Reflection rate"
+
+[node name="ReflRate" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/ReflRateRow" unique_id=233732850]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 1
+item_count = 3
+popup/item_0/text = "15 fps"
+popup/item_0/id = 15
+popup/item_1/text = "30 fps (game)"
+popup/item_1/id = 30
+popup/item_2/text = "60 fps"
+popup/item_2/id = 60
+
+[node name="ReflSizeRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1873484790]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/ReflSizeRow" unique_id=661534290]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Reflection quality"
+
+[node name="ReflSize" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/ReflSizeRow" unique_id=233732890]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 3
+popup/item_0/text = "128 x 128"
+popup/item_0/id = 128
+popup/item_1/text = "256 x 256"
+popup/item_1/id = 256
+popup/item_2/text = "512 x 512"
+popup/item_2/id = 512
+
+[node name="RivalReflSizeRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=233732903]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/RivalReflSizeRow" unique_id=233732904]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Reflection quality (rivals)"
+
+[node name="RivalReflSize" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/RivalReflSizeRow" unique_id=233732905]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 1
+item_count = 4
+popup/item_0/text = "64 x 64"
+popup/item_0/id = 64
+popup/item_1/text = "128 x 128"
+popup/item_1/id = 128
+popup/item_2/text = "256 x 256"
+popup/item_2/id = 256
+popup/item_3/text = "512 x 512"
+popup/item_3/id = 512
+
+[node name="RivalReflRateRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=233732906]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/RivalReflRateRow" unique_id=233732907]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Reflection rate (rivals)"
+
+[node name="RivalReflRate" type="OptionButton" parent="Panel/Tabs/Video/VideoPage/RivalReflRateRow" unique_id=233732908]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 1
+item_count = 3
+popup/item_0/text = "15 fps"
+popup/item_0/id = 15
+popup/item_1/text = "30 fps"
+popup/item_1/id = 30
+popup/item_2/text = "60 fps"
+popup/item_2/id = 60
+
+[node name="HeadlightsRow" type="HBoxContainer" parent="Panel/Tabs/Video/VideoPage" unique_id=1950100200]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Video/VideoPage/HeadlightsRow" unique_id=1950100201]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+text = "Headlights (max)"
+
+[node name="Headlights" type="HSlider" parent="Panel/Tabs/Video/VideoPage/HeadlightsRow" unique_id=1950100202]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 8.0
+value = 8.0
+
+[node name="Value" type="Label" parent="Panel/Tabs/Video/VideoPage/HeadlightsRow" unique_id=1950100203]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "8 cars"
+
+[node name="Fixes" type="ScrollContainer" parent="Panel/Tabs" unique_id=240533450]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 2
+
+[node name="FixesPage" type="VBoxContainer" parent="Panel/Tabs/Fixes" unique_id=500360200]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Audio" type="ScrollContainer" parent="Panel/Tabs" unique_id=247150454]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 3
+
+[node name="AudioPage" type="VBoxContainer" parent="Panel/Tabs/Audio" unique_id=1438209]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SectionVolume" type="Label" parent="Panel/Tabs/Audio/AudioPage" unique_id=1131982479]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "VOLUME"
+
+[node name="VolumeRaceRow" type="HBoxContainer" parent="Panel/Tabs/Audio/AudioPage" unique_id=380181068]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Audio/AudioPage/VolumeRaceRow" unique_id=708495529]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+text = "Race volume (engines, effects, announcer)"
+
+[node name="VolumeRace" type="HSlider" parent="Panel/Tabs/Audio/AudioPage/VolumeRaceRow" unique_id=709095814]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 100.0
+metadata/bus = "Race"
+
+[node name="Value" type="Label" parent="Panel/Tabs/Audio/AudioPage/VolumeRaceRow" unique_id=819322858]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "100 %"
+
+[node name="VolumeMusicRow" type="HBoxContainer" parent="Panel/Tabs/Audio/AudioPage" unique_id=2015765647]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Audio/AudioPage/VolumeMusicRow" unique_id=60671229]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="VolumeMusic" type="HSlider" parent="Panel/Tabs/Audio/AudioPage/VolumeMusicRow" unique_id=214461661]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 100.0
+metadata/bus = "Music"
+
+[node name="Value" type="Label" parent="Panel/Tabs/Audio/AudioPage/VolumeMusicRow" unique_id=605799567]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "100 %"
+
+[node name="VolumeUIRow" type="HBoxContainer" parent="Panel/Tabs/Audio/AudioPage" unique_id=1719959300]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Audio/AudioPage/VolumeUIRow" unique_id=1481040569]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+text = "Interface volume (menus' sounds)"
+
+[node name="VolumeUI" type="HSlider" parent="Panel/Tabs/Audio/AudioPage/VolumeUIRow" unique_id=1019798879]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 100.0
+metadata/bus = "UI"
+
+[node name="Value" type="Label" parent="Panel/Tabs/Audio/AudioPage/VolumeUIRow" unique_id=646789314]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "100 %"
+
+[node name="LineAnnouncerinrace" type="HSeparator" parent="Panel/Tabs/Audio/AudioPage" unique_id=1803798233]
+layout_mode = 2
+
+[node name="SectionAnnouncerinrace" type="Label" parent="Panel/Tabs/Audio/AudioPage" unique_id=2040108098]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "ANNOUNCER IN RACE"
+
+[node name="Call_start" type="CheckBox" parent="Panel/Tabs/Audio/AudioPage" unique_id=460393477]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Countdown and start"
+metadata/announcer = "start"
+
+[node name="Call_laps" type="CheckBox" parent="Panel/Tabs/Audio/AudioPage" unique_id=1815548241]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Laps to go and final lap"
+metadata/announcer = "laps"
+
+[node name="Call_best_lap" type="CheckBox" parent="Panel/Tabs/Audio/AudioPage" unique_id=1124744932]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Best lap"
+metadata/announcer = "best_lap"
+
+[node name="Call_splits" type="CheckBox" parent="Panel/Tabs/Audio/AudioPage" unique_id=1489329326]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Time attack splits"
+metadata/announcer = "splits"
+
+[node name="Call_rivals" type="CheckBox" parent="Panel/Tabs/Audio/AudioPage" unique_id=1059850639]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rivals"
+metadata/announcer = "rivals"
+
+[node name="Call_finish" type="CheckBox" parent="Panel/Tabs/Audio/AudioPage" unique_id=1420954175]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Finish"
+metadata/announcer = "finish"
+
+[node name="Music" type="ScrollContainer" parent="Panel/Tabs" unique_id=240533421]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 4
+
+[node name="MusicPage" type="VBoxContainer" parent="Panel/Tabs/Music" unique_id=500360171]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Input" type="ScrollContainer" parent="Panel/Tabs" unique_id=240533414]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 5
+
+[node name="InputPage" type="VBoxContainer" parent="Panel/Tabs/Input" unique_id=500360164]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Wheel" type="ScrollContainer" parent="Panel/Tabs" unique_id=352772924]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 6
+
+[node name="WheelPage" type="VBoxContainer" parent="Panel/Tabs/Wheel" unique_id=1878085498]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Benchmark" type="ScrollContainer" parent="Panel/Tabs" unique_id=765814938]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 7
+
+[node name="BenchmarkPage" type="VBoxContainer" parent="Panel/Tabs/Benchmark" unique_id=755042047]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SectionBenchmark" type="Label" parent="Panel/Tabs/Benchmark/BenchmarkPage" unique_id=1840271582]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "BENCHMARK"
+
+[node name="BenchNote" type="Label" parent="Panel/Tabs/Benchmark/BenchmarkPage" unique_id=1840271583]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 0.8)
+text = "A race run the same way every time, with the current settings. The frame limiter and V-Sync are off during the run; Start, then Exit, stops it."
+autowrap_mode = 3
+
+[node name="BenchSceneRow" type="HBoxContainer" parent="Panel/Tabs/Benchmark/BenchmarkPage" unique_id=1840271584]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Tabs/Benchmark/BenchmarkPage/BenchSceneRow" unique_id=1840271585]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "Scene"
+
+[node name="BenchScene" type="OptionButton" parent="Panel/Tabs/Benchmark/BenchmarkPage/BenchSceneRow" unique_id=1840271586]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BenchRun" type="Button" parent="Panel/Tabs/Benchmark/BenchmarkPage" unique_id=1840271587]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Run"
+
+[node name="LineResult" type="HSeparator" parent="Panel/Tabs/Benchmark/BenchmarkPage" unique_id=1840271588]
+layout_mode = 2
+
+[node name="SectionResult" type="Label" parent="Panel/Tabs/Benchmark/BenchmarkPage" unique_id=1840271589]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "LAST RUN"
+
+[node name="BenchResult" type="Label" parent="Panel/Tabs/Benchmark/BenchmarkPage" unique_id=1840271590]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "No run yet."
+autowrap_mode = 3
+
+[node name="LineHistory" type="HSeparator" parent="Panel/Tabs/Benchmark/BenchmarkPage" unique_id=1840271592]
+layout_mode = 2
+
+[node name="SectionHistory" type="Label" parent="Panel/Tabs/Benchmark/BenchmarkPage" unique_id=1840271593]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "HISTORY (NEWEST FIRST)"
+
+[node name="BenchHistory" type="GridContainer" parent="Panel/Tabs/Benchmark/BenchmarkPage" unique_id=1840271594]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 18
+columns = 6
+
+[node name="Cheat" type="ScrollContainer" parent="Panel/Tabs" unique_id=1186171700]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 8
+
+[node name="CheatPage" type="VBoxContainer" parent="Panel/Tabs/Cheat" unique_id=599746136]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Keys" type="Control" parent="." unique_id=1471089318]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4_7txom")
+
+[node name="TabGame" type="Button" parent="." unique_id=678049545]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 80.0
+offset_right = 288.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_i80p0")
+text = "Game"
+alignment = 0
+
+[node name="TabVideo" type="Button" parent="." unique_id=1575437327]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 123.0
+offset_right = 288.0
+offset_bottom = 159.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_smlwr")
+text = "Video"
+alignment = 0
+
+[node name="TabFixes" type="Button" parent="." unique_id=1575437334]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 166.0
+offset_right = 288.0
+offset_bottom = 202.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_smlwr")
+text = "Fixes"
+alignment = 0
+
+[node name="TabAudio" type="Button" parent="." unique_id=141934999]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 209.0
+offset_right = 288.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cvq0m")
+text = "Audio"
+alignment = 0
+
+[node name="TabMusic" type="Button" parent="." unique_id=141935006]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 252.0
+offset_right = 288.0
+offset_bottom = 288.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cvq0m")
+text = "Music"
+alignment = 0
+
+[node name="TabInput" type="Button" parent="." unique_id=570357206]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 295.0
+offset_right = 288.0
+offset_bottom = 331.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wxicr")
+text = "Input"
+alignment = 0
+
+[node name="TabWheel" type="Button" parent="." unique_id=697254609]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 338.0
+offset_right = 288.0
+offset_bottom = 374.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_is2fr")
+text = "Wheel"
+alignment = 0
+
+[node name="TabBenchmark" type="Button" parent="." unique_id=1840271591]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 381.0
+offset_right = 288.0
+offset_bottom = 417.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_is2fr")
+text = "Benchmark"
+alignment = 0
+
+[node name="TabCheat" type="Button" parent="." unique_id=1476008918]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 424.0
+offset_right = 288.0
+offset_bottom = 460.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_is2fr")
+text = "Cheats"
+alignment = 0
+
+[node name="TabBack" type="Button" parent="." unique_id=658383973]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 495.0
+offset_right = 288.0
+offset_bottom = 531.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_orbitron")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2f1bn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yqxia")
+text = "Back"
+alignment = 0
+
+[node name="Glow" type="Control" parent="." unique_id=1929579801]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5_binsn")

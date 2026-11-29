@@ -1,0 +1,238 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://data/menu/menu_theme.tres" id="1_jnjeu"]
+[ext_resource type="Script" path="res://scripts/time_attack_menu.gd" id="2_4k2gc"]
+[ext_resource type="FontFile" path="res://data/fonts/BarlowCondensed-Bold.ttf" id="3_ess6t"]
+[ext_resource type="Script" path="res://scripts/keys_bar.gd" id="5_hhx6o"]
+[ext_resource type="Script" path="res://scripts/glow_layer.gd" id="6_xls8w"]
+[ext_resource type="PackedScene" path="res://scenes/menu_wait.tscn" id="7_xrwa8"]
+[ext_resource type="FontFile" path="res://data/fonts/Orbitron.ttf" id="8_orbtn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lusge"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.2901961, 0.2901961, 0.2901961, 0.78431374)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hvj50"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x72ym"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_es4tc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r48u6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gyvlr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6h164"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bh2n6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kc3in"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gob4r"]
+
+[node name="TimeAttackMenu" type="Control" unique_id=487802380]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_jnjeu")
+script = ExtResource("2_4k2gc")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1996075503]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="CoursePage" type="Control" parent="." unique_id=1288235929]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="CourseTitle" type="Label" parent="CoursePage" unique_id=1066053637]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 24.0
+offset_right = 656.0
+offset_bottom = 85.6
+theme_override_fonts/font = ExtResource("3_ess6t")
+theme_override_font_sizes/font_size = 44
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "TIME ATTACK"
+
+[node name="CourseSelect" type="Label" parent="CoursePage" unique_id=1013509324]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 80.0
+offset_right = 658.0
+offset_bottom = 110.8
+theme_override_fonts/font = ExtResource("3_ess6t")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+text = "COURSE SELECT"
+
+[node name="MapBox" type="Panel" parent="CoursePage" unique_id=93513259]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 470.0
+offset_top = 112.0
+offset_right = 1230.0
+offset_bottom = 640.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lusge")
+
+[node name="CourseName" type="Label" parent="CoursePage" unique_id=2101878700]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 300.0
+offset_top = 460.0
+offset_right = 980.0
+offset_bottom = 521.6
+theme_override_fonts/font = ExtResource("3_ess6t")
+theme_override_font_sizes/font_size = 44
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+
+[node name="CourseInfo" type="Label" parent="CoursePage" unique_id=609886081]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 360.0
+offset_right = 440.0
+offset_bottom = 520.0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="CoursePrev" type="Button" parent="CoursePage" unique_id=1021562006]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 210.0
+offset_top = 232.0
+offset_right = 290.0
+offset_bottom = 332.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hvj50")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_x72ym")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_es4tc")
+flat = true
+
+[node name="CourseNext" type="Button" parent="CoursePage" unique_id=45504886]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 990.0
+offset_top = 232.0
+offset_right = 1070.0
+offset_bottom = 332.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r48u6")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_gyvlr")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6h164")
+flat = true
+
+[node name="CarPage" type="Control" parent="." unique_id=1789221817]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="CarTitle" type="Label" parent="CarPage" unique_id=226321986]
+theme_override_fonts/font = ExtResource("8_orbtn")
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 24.0
+offset_right = 656.0
+offset_bottom = 85.6
+theme_override_font_sizes/font_size = 33
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "TIME ATTACK"
+
+[node name="CarCourse" type="Label" parent="CarPage" unique_id=1606143063]
+theme_override_fonts/font = ExtResource("8_orbtn")
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 58.0
+offset_top = 80.0
+offset_right = 758.0
+offset_bottom = 110.8
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+
+[node name="TeamBox" type="Panel" parent="CarPage" unique_id=1555233871]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 820.0
+offset_top = 36.0
+offset_right = 1224.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lusge")
+
+[node name="TeamLogo" type="TextureRect" parent="CarPage" unique_id=2070109952]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 828.0
+offset_top = 42.0
+offset_right = 908.0
+offset_bottom = 94.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TeamName" type="Label" parent="CarPage" unique_id=1483144676]
+theme_override_fonts/font = ExtResource("8_orbtn")
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_left = 916.0
+offset_top = 42.0
+offset_right = 1216.0
+offset_bottom = 94.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="TeamHit" type="Button" parent="CarPage" unique_id=1979253860]
+theme_override_fonts/font = ExtResource("8_orbtn")
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 820.0
+offset_top = 36.0
+offset_right = 1224.0
+offset_bottom = 100.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bh2n6")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kc3in")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gob4r")
+flat = true
+
+[node name="Keys" type="Control" parent="." unique_id=946669473]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5_hhx6o")
+
+[node name="Glow" type="Control" parent="." unique_id=1043391196]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("6_xls8w")
+
+[node name="Wait" parent="." unique_id=1641271149 instance=ExtResource("7_xrwa8")]
+unique_name_in_owner = true
+
